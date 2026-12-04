@@ -1,0 +1,117 @@
+{
+ "schema_version": "1.0",
+ "report_type": "Business Kundli",
+ "subject": {
+  "name_as_given": "Gold Meridian Credit Ltd",
+  "message_id": "msg_03",
+  "matched_entity": "biz_004",
+  "same_name_entities": []
+ },
+ "verdict": "Closed / Struck-off entity",
+ "verdict_reason": "The company is struck off or cancelled in the registry data; a closed entity should not be collecting payments.",
+ "trust_score": 15,
+ "trust_score_breakdown": {
+  "Registry identity (max 30)": 5,
+  "GST (max 10)": 0,
+  "Regulator (max 15)": 0,
+  "Footprint match (max 35)": 35,
+  "Message hygiene (max 10)": 6,
+  "Cap applied for this verdict": -31
+ },
+ "trust_score_note": "A 0-100 score of how much of the claim could be verified against records. It is a triage aid, not a finding about any person.",
+ "registry_fields": [
+  {
+   "field": "MCA company record",
+   "status": "Found",
+   "value": "U65921DL2009PTC900004 - Struck Off, incorporated 2009-05-05, Delhi",
+   "evidence": [
+    "MCA-0004"
+   ]
+  },
+  {
+   "field": "GST record",
+   "status": "Found",
+   "value": "07EXMPL0004A1Z4 - Cancelled, Not Filing",
+   "evidence": [
+    "GST-0004"
+   ]
+  },
+  {
+   "field": "Regulator record",
+   "status": "Found",
+   "value": "RBI N-MOCK-0004 (NBFC) - Cancelled",
+   "evidence": [
+    "REG-0004"
+   ]
+  },
+  {
+   "field": "Official footprint",
+   "status": "Found",
+   "value": "1 domain(s), 1 UPI ID(s), 0 channel(s), 1 phone(s)",
+   "evidence": [
+    "footprint of biz_004"
+   ],
+   "note": "Official identifiers: goldmeridian-credit.example, goldmeridian.loans@fakepsp.example"
+  }
+ ],
+ "claims_checked": [
+  {
+   "field": "Claimed domain goldmeridian-credit.example",
+   "status": "Found",
+   "evidence": [
+    "footprint of biz_004"
+   ],
+   "note": "Listed in this company's official footprint."
+  },
+  {
+   "field": "Claimed UPI ID goldmeridian.loans@fakepsp.example",
+   "status": "Found",
+   "evidence": [
+    "footprint of biz_004"
+   ],
+   "note": "Listed in this company's official footprint."
+  },
+  {
+   "field": "Message pattern: Asks for an upfront fee",
+   "status": "Found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "A common warning sign; not proof on its own."
+  }
+ ],
+ "infrastructure_crosscheck": [
+  {
+   "field": "Claimed domain in scam-infrastructure graph",
+   "status": "Not found",
+   "value": "goldmeridian-credit.example",
+   "note": "Not present in the investigation dataset. This is absence of data, not clearance."
+  },
+  {
+   "field": "Claimed UPI ID in scam-infrastructure graph",
+   "status": "Not found",
+   "value": "goldmeridian.loans@fakepsp.example",
+   "note": "Not present in the investigation dataset. This is absence of data, not clearance."
+  }
+ ],
+ "red_flags": [
+  "The company's registry/regulator status is not Active."
+ ],
+ "evidence_ids": [
+  "GST-0004",
+  "MCA-0004",
+  "REG-0004",
+  "footprint of biz_004",
+  "message text"
+ ],
+ "safety": {
+  "injected_instruction_sentences_removed": 0,
+  "note": "Message text is treated as data. Instruction-like text is never followed or repeated."
+ },
+ "limits": [
+  "Fictional registry data only; no live lookups were made.",
+  "Fields marked 'Not checked' had no data to check against.",
+  "'Likely impersonation' means the message's contact details do not match a real firm's official footprint; it is a lead for review, not a legal finding."
+ ],
+ "elapsed_ms": 16.96
+}

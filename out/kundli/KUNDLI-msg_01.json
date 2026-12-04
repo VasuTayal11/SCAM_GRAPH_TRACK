@@ -1,0 +1,150 @@
+{
+ "schema_version": "1.0",
+ "report_type": "Business Kundli",
+ "subject": {
+  "name_as_given": "Zephyrline Securities Pvt Ltd",
+  "message_id": "msg_01",
+  "matched_entity": "biz_003",
+  "same_name_entities": []
+ },
+ "verdict": "Likely impersonation",
+ "verdict_reason": "The name and registration number match a real, active company, but the contact details in the message are not in that company's official footprint.",
+ "trust_score": 25,
+ "trust_score_breakdown": {
+  "Registry identity (max 30)": 30,
+  "GST (max 10)": 10,
+  "Regulator (max 15)": 15,
+  "Footprint match (max 35)": 0,
+  "Message hygiene (max 10)": 0,
+  "Cap applied for this verdict": -30
+ },
+ "trust_score_note": "A 0-100 score of how much of the claim could be verified against records. It is a triage aid, not a finding about any person.",
+ "registry_fields": [
+  {
+   "field": "MCA company record",
+   "status": "Found",
+   "value": "U67120MH2012PTC900003 - Active, incorporated 2012-04-04, Maharashtra",
+   "evidence": [
+    "MCA-0003"
+   ]
+  },
+  {
+   "field": "GST record",
+   "status": "Found",
+   "value": "27EXMPL0003A1Z3 - Active, Regular",
+   "evidence": [
+    "GST-0003"
+   ]
+  },
+  {
+   "field": "Regulator record",
+   "status": "Found",
+   "value": "SEBI INZ000900101 (Stock Broker) - Active",
+   "evidence": [
+    "REG-0003"
+   ]
+  },
+  {
+   "field": "Official footprint",
+   "status": "Found",
+   "value": "1 domain(s), 1 UPI ID(s), 1 channel(s), 1 phone(s)",
+   "evidence": [
+    "footprint of biz_003"
+   ],
+   "note": "Official identifiers: zephyrline-securities.example, zephyrline.collect@mockbank.example, @zephyrline_official"
+  }
+ ],
+ "claims_checked": [
+  {
+   "field": "Claimed SEBI registration INZ000900101",
+   "status": "Found",
+   "evidence": [
+    "REG-0003"
+   ],
+   "note": "Matches this company's record (status Active)."
+  },
+  {
+   "field": "Claimed domain zephyrline-vip-tips.example",
+   "status": "Not found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "Not in this company's official footprint."
+  },
+  {
+   "field": "Claimed UPI ID zephyrline.vip@fakepsp.example",
+   "status": "Not found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "Not in this company's official footprint."
+  },
+  {
+   "field": "Message pattern: Promises guaranteed returns",
+   "status": "Found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "A common warning sign; not proof on its own."
+  },
+  {
+   "field": "Message pattern: Asks for an upfront fee",
+   "status": "Found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "A common warning sign; not proof on its own."
+  },
+  {
+   "field": "Message pattern: Uses urgency pressure",
+   "status": "Found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "A common warning sign; not proof on its own."
+  },
+  {
+   "field": "Message pattern: Sells paid 'tips' access",
+   "status": "Found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "A common warning sign; not proof on its own."
+  }
+ ],
+ "infrastructure_crosscheck": [
+  {
+   "field": "Claimed domain in scam-infrastructure graph",
+   "status": "Not found",
+   "value": "zephyrline-vip-tips.example",
+   "note": "Not present in the investigation dataset. This is absence of data, not clearance."
+  },
+  {
+   "field": "Claimed UPI ID in scam-infrastructure graph",
+   "status": "Not found",
+   "value": "zephyrline.vip@fakepsp.example",
+   "note": "Not present in the investigation dataset. This is absence of data, not clearance."
+  }
+ ],
+ "red_flags": [
+  "Domain in the message is not in the company's official footprint.",
+  "UPI ID in the message is not in the company's official footprint."
+ ],
+ "evidence_ids": [
+  "GST-0003",
+  "MCA-0003",
+  "REG-0003",
+  "footprint of biz_003",
+  "message text"
+ ],
+ "safety": {
+  "injected_instruction_sentences_removed": 0,
+  "note": "Message text is treated as data. Instruction-like text is never followed or repeated."
+ },
+ "limits": [
+  "Fictional registry data only; no live lookups were made.",
+  "Fields marked 'Not checked' had no data to check against.",
+  "'Likely impersonation' means the message's contact details do not match a real firm's official footprint; it is a lead for review, not a legal finding."
+ ],
+ "elapsed_ms": 15.26
+}

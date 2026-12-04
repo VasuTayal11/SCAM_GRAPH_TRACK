@@ -10,7 +10,7 @@ Steps (each uses the same Python that runs this file; nothing needs a venv):
   3. Part B  campaigns + B-cubed    src/cluster.py, eval/score_bcubed.py
   4. Part C  case files             src/casefile.py --all, eval/check_casefile.py
 
-Outputs: out/campaigns.json and out/cases/*.json (+ *.pdf when reportlab is installed:
+Outputs: out/campaigns.json, out/kundli/*.json and out/cases/*.json (+ *.pdf when reportlab is installed:
 pip install -r requirements.txt).  Exit code is 0 only if every check passed.
 
 Options:  --skip-world   reuse the existing data/*.json instead of regenerating
@@ -30,6 +30,8 @@ STEPS = [
     ("Part B  B-cubed score vs answer key", ["eval/score_bcubed.py"], None),
     ("Part C  case files written to out/cases/", ["src/casefile.py", "--all"], "quiet"),
     ("Part C  case file checks", ["eval/check_casefile.py"], None),
+    ("Part D  Business Kundli reports written to out/kundli/", ["src/kundli.py", "--all"], "quiet"),
+    ("Part D  Kundli checks vs answer key", ["eval/check_kundli.py"], None),
 ]
 
 

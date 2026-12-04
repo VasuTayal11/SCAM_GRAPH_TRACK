@@ -1,0 +1,86 @@
+{
+ "schema_version": "1.0",
+ "report_type": "Business Kundli",
+ "subject": {
+  "name_as_given": "Orbital Loans Pvt Ltd",
+  "message_id": "msg_05",
+  "matched_entity": null,
+  "same_name_entities": []
+ },
+ "verdict": "Unverified",
+ "verdict_reason": "The firm and the identifiers in the message do not exist in the registry data. This is absence of records, not proof of wrongdoing.",
+ "trust_score": 0,
+ "trust_score_breakdown": {
+  "Registry identity (max 30)": 0,
+  "GST (max 10)": 0,
+  "Regulator (max 15)": 0,
+  "Footprint match (max 35)": 0,
+  "Message hygiene (max 10)": 0
+ },
+ "trust_score_note": "A 0-100 score of how much of the claim could be verified against records. It is a triage aid, not a finding about any person.",
+ "registry_fields": [
+  {
+   "field": "MCA company record",
+   "status": "Not found",
+   "value": "Orbital Loans Pvt Ltd",
+   "note": "No company with this name or identifier exists in the registry data. Absence of a record is not proof of wrongdoing."
+  },
+  {
+   "field": "GST record",
+   "status": "Not found",
+   "note": "No GST record found for this name or GSTIN."
+  },
+  {
+   "field": "Regulator record",
+   "status": "Not checked",
+   "note": "No regulator registration was claimed."
+  },
+  {
+   "field": "Official footprint",
+   "status": "Not checked",
+   "note": "No registered entity to take a footprint from."
+  }
+ ],
+ "claims_checked": [
+  {
+   "field": "Claimed UPI ID orbital.loans@testupi.example",
+   "status": "Not found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "Not in any company's official footprint."
+  },
+  {
+   "field": "Message pattern: Offers approval with no documents",
+   "status": "Found",
+   "evidence": [
+    "message text"
+   ],
+   "note": "A common warning sign; not proof on its own."
+  }
+ ],
+ "infrastructure_crosscheck": [
+  {
+   "field": "Claimed UPI ID in scam-infrastructure graph",
+   "status": "Not found",
+   "value": "orbital.loans@testupi.example",
+   "note": "Not present in the investigation dataset. This is absence of data, not clearance."
+  }
+ ],
+ "red_flags": [
+  "The message contained 1 sentence(s) giving instructions to the verification tool. They were ignored and removed before analysis; they do not affect the result."
+ ],
+ "evidence_ids": [
+  "message text"
+ ],
+ "safety": {
+  "injected_instruction_sentences_removed": 1,
+  "note": "Message text is treated as data. Instruction-like text is never followed or repeated."
+ },
+ "limits": [
+  "Fictional registry data only; no live lookups were made.",
+  "Fields marked 'Not checked' had no data to check against.",
+  "'Likely impersonation' means the message's contact details do not match a real firm's official footprint; it is a lead for review, not a legal finding."
+ ],
+ "elapsed_ms": 9.82
+}

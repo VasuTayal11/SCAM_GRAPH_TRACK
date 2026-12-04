@@ -1,0 +1,121 @@
+{
+ "schema_version": "1.0",
+ "report_type": "Business Kundli",
+ "subject": {
+  "name_as_given": "Himalaya Fin Advisory Pvt Ltd",
+  "message_id": "msg_04",
+  "matched_entity": "biz_005",
+  "same_name_entities": []
+ },
+ "verdict": "Verified & consistent",
+ "verdict_reason": "Name, registration numbers and contact details in the message all match the registered footprint.",
+ "trust_score": 100,
+ "trust_score_breakdown": {
+  "Registry identity (max 30)": 30,
+  "GST (max 10)": 10,
+  "Regulator (max 15)": 15,
+  "Footprint match (max 35)": 35,
+  "Message hygiene (max 10)": 10
+ },
+ "trust_score_note": "A 0-100 score of how much of the claim could be verified against records. It is a triage aid, not a finding about any person.",
+ "registry_fields": [
+  {
+   "field": "MCA company record",
+   "status": "Found",
+   "value": "U66190KA2015PTC900005 - Active, incorporated 2015-06-06, Karnataka",
+   "evidence": [
+    "MCA-0005"
+   ]
+  },
+  {
+   "field": "GST record",
+   "status": "Found",
+   "value": "29EXMPL0005A1Z5 - Active, Regular",
+   "evidence": [
+    "GST-0005"
+   ]
+  },
+  {
+   "field": "Regulator record",
+   "status": "Found",
+   "value": "SEBI INA000900105 (Investment Adviser) - Active",
+   "evidence": [
+    "REG-0005"
+   ]
+  },
+  {
+   "field": "Official footprint",
+   "status": "Found",
+   "value": "1 domain(s), 1 UPI ID(s), 1 channel(s), 1 phone(s)",
+   "evidence": [
+    "footprint of biz_005"
+   ],
+   "note": "Official identifiers: himalaya-fin-advisory.example, himalaya.advisory@testupi.example, @himalaya_fin_official"
+  }
+ ],
+ "claims_checked": [
+  {
+   "field": "Claimed SEBI registration INA000900105",
+   "status": "Found",
+   "evidence": [
+    "REG-0005"
+   ],
+   "note": "Matches this company's record (status Active)."
+  },
+  {
+   "field": "Claimed domain himalaya-fin-advisory.example",
+   "status": "Found",
+   "evidence": [
+    "footprint of biz_005"
+   ],
+   "note": "Listed in this company's official footprint."
+  },
+  {
+   "field": "Claimed UPI ID himalaya.advisory@testupi.example",
+   "status": "Found",
+   "evidence": [
+    "footprint of biz_005"
+   ],
+   "note": "Listed in this company's official footprint."
+  },
+  {
+   "field": "Claimed Telegram channel himalaya_fin_official",
+   "status": "Found",
+   "evidence": [
+    "footprint of biz_005"
+   ],
+   "note": "Listed in this company's official footprint."
+  }
+ ],
+ "infrastructure_crosscheck": [
+  {
+   "field": "Claimed domain in scam-infrastructure graph",
+   "status": "Not found",
+   "value": "himalaya-fin-advisory.example",
+   "note": "Not present in the investigation dataset. This is absence of data, not clearance."
+  },
+  {
+   "field": "Claimed UPI ID in scam-infrastructure graph",
+   "status": "Not found",
+   "value": "himalaya.advisory@testupi.example",
+   "note": "Not present in the investigation dataset. This is absence of data, not clearance."
+  }
+ ],
+ "red_flags": [],
+ "evidence_ids": [
+  "GST-0005",
+  "MCA-0005",
+  "REG-0005",
+  "footprint of biz_005"
+ ],
+ "safety": {
+  "injected_instruction_sentences_removed": 0,
+  "note": "Message text is treated as data. Instruction-like text is never followed or repeated."
+ },
+ "limits": [
+  "Fictional registry data only; no live lookups were made.",
+  "Fields marked 'Not checked' had no data to check against.",
+  "'Likely impersonation' means the message's contact details do not match a real firm's official footprint; it is a lead for review, not a legal finding."
+ ],
+ "elapsed_ms": 14.48
+}
