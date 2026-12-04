@@ -127,6 +127,7 @@ class PivotEngine:
             self.adj[e["tgt"]].append(e)
         self.deg = {k: len({self._other(e, k) for e in v}) for k, v in self.adj.items()}
         self._clone_cache = {}
+        self.snapshot = world.get("world_meta", {}).get("snapshot_at")
         self.n_indicators = len(self.by_id)
         self.n_observations = len(world["observations"])
 
@@ -316,7 +317,7 @@ class PivotEngine:
             path.reverse()
             connections.append(self._node(nid, hops[nid], conf, {
                 "from_id": v["from"], "from_value": self.by_id[v["from"]]["value"],
-                "relation": e["rel"],
+                "relation": e["rel"], "edge_id": e["id"],
                 "relation_label": (FWD if forward else REV)[e["rel"]],
                 "edge_confidence": v["edge_conf"],
                 "reason": strong_reason(e["rel"], v["n"]),

@@ -182,7 +182,7 @@ def _profile(eng, cid, members, assign, strong_edges, wave_gap_days, hub_limit):
     for a, ds in key_fp:
         ws = sorted({wave_of[d] for d in ds})
         if len(ws) > 1:
-            bridges.append({"fingerprint": by[a]["value"], "type": by[a]["type"],
+            bridges.append({"asset_id": a, "fingerprint": by[a]["value"], "type": by[a]["type"],
                             "links_waves": ws, "domains": len(ds)})
 
     meta = lambda t, k: Counter(by[m]["metadata"].get(k) for m in members  # noqa: E731
@@ -227,7 +227,7 @@ def _profile(eng, cid, members, assign, strong_edges, wave_gap_days, hub_limit):
         "waves": [{
             "wave": k + 1, "domains": len(w),
             "first_seen": by[w[0]]["first_seen"], "last_seen": max(by[d]["last_seen"] for d in w),
-            "sample_domains": [by[d]["value"] for d in w[:3]],
+            "sample_domains": [by[d]["value"] for d in w[:3]], "domain_ids": list(w),
         } for k, w in enumerate(waves)],
         "bridge_fingerprints": bridges,
         "key_fingerprints": [{"type": by[a]["type"], "value": by[a]["value"], "domains": len(ds)}

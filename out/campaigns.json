@@ -11,7 +11,7 @@
     "assigned_to_campaigns": 142,
     "unassigned": 345,
     "suppressed_fingerprints": 1,
-    "elapsed_ms": 10.72
+    "elapsed_ms": 10.88
   },
   "campaigns": [
     {
@@ -83,6 +83,12 @@
             "acct-freeze-verify-02.example",
             "bank-kyc-update-01.example",
             "kyc-reverify-04.example"
+          ],
+          "domain_ids": [
+            "ind_0204",
+            "ind_0485",
+            "ind_0437",
+            "ind_0350"
           ]
         },
         {
@@ -94,6 +100,12 @@
             "netbank-kyc-help-07.example",
             "bank-kyc-update-05.example",
             "kyc-reverify-08.example"
+          ],
+          "domain_ids": [
+            "ind_0409",
+            "ind_0076",
+            "ind_0051",
+            "ind_0341"
           ]
         },
         {
@@ -105,11 +117,22 @@
             "netbank-kyc-help-11.example",
             "kyc-reverify-12.example",
             "bank-kyc-update-09.example"
+          ],
+          "domain_ids": [
+            "ind_0313",
+            "ind_0105",
+            "ind_0469",
+            "ind_0364",
+            "ind_0192",
+            "ind_0100",
+            "ind_0180",
+            "ind_0018"
           ]
         }
       ],
       "bridge_fingerprints": [
         {
+          "asset_id": "ind_0064",
           "fingerprint": "9646a4e2f3143ed242362a3c738024285910980161c3c470a319f2c38a40b526",
           "type": "ssl_cert_hash",
           "links_waves": [
@@ -119,6 +142,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0195",
           "fingerprint": "@acct_kyc_help_02",
           "type": "telegram_channel",
           "links_waves": [
@@ -128,6 +152,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0092",
           "fingerprint": "UA-9100202-1",
           "type": "tracking_id",
           "links_waves": [
@@ -137,6 +162,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0275",
           "fingerprint": "kyc.update01@fakepsp.example",
           "type": "upi_id",
           "links_waves": [
@@ -323,6 +349,12 @@
             "traffic-challan-pay-03.example",
             "vahan-penalty-04.example",
             "parivahan-fine-01.example"
+          ],
+          "domain_ids": [
+            "ind_0484",
+            "ind_0427",
+            "ind_0172",
+            "ind_0455"
           ]
         },
         {
@@ -334,6 +366,12 @@
             "parivahan-fine-05.example",
             "vahan-penalty-08.example",
             "echallan-gov-pay-06.example"
+          ],
+          "domain_ids": [
+            "ind_0386",
+            "ind_0381",
+            "ind_0030",
+            "ind_0197"
           ]
         },
         {
@@ -345,11 +383,20 @@
             "parivahan-fine-09.example",
             "echallan-gov-pay-10.example",
             "vahan-penalty-12.example"
+          ],
+          "domain_ids": [
+            "ind_0324",
+            "ind_0095",
+            "ind_0461",
+            "ind_0209",
+            "ind_0361",
+            "ind_0249"
           ]
         }
       ],
       "bridge_fingerprints": [
         {
+          "asset_id": "ind_0074",
           "fingerprint": "+91-00000-10001",
           "type": "phone",
           "links_waves": [
@@ -359,6 +406,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0082",
           "fingerprint": "UA-9100101-1",
           "type": "tracking_id",
           "links_waves": [
@@ -368,6 +416,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0290",
           "fingerprint": "b381b2f4b5b0783fb82d8241fa650962e6108cacd7bdd88f526dfb56a08121a5",
           "type": "ssl_cert_hash",
           "links_waves": [
@@ -377,6 +426,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0318",
           "fingerprint": "challan.pay02@fakepsp.example",
           "type": "upi_id",
           "links_waves": [
@@ -550,7 +600,7 @@
       ],
       "active": [
         "2026-02-25T00:00:00Z",
-        "2026-08-06T12:42:50Z"
+        "2026-08-01T00:00:00Z"
       ],
       "cohesion": 0.839,
       "waves": [
@@ -563,6 +613,12 @@
             "like-rate-earn-03.example",
             "task-earn-daily-01.example",
             "prepaid-task-job-02.example"
+          ],
+          "domain_ids": [
+            "ind_0071",
+            "ind_0164",
+            "ind_0054",
+            "ind_0281"
           ]
         },
         {
@@ -574,22 +630,37 @@
             "work-from-phone-pay-08.example",
             "like-rate-earn-07.example",
             "task-earn-daily-05.example"
+          ],
+          "domain_ids": [
+            "ind_0311",
+            "ind_0250",
+            "ind_0020",
+            "ind_0146"
           ]
         },
         {
           "wave": 3,
           "domains": 6,
           "first_seen": "2026-06-07T19:36:19Z",
-          "last_seen": "2026-08-06T12:42:50Z",
+          "last_seen": "2026-08-01T00:00:00Z",
           "sample_domains": [
             "work-from-phone-pay-12.example",
             "task-earn-daily-09.example",
             "prepaid-task-job-10.example"
+          ],
+          "domain_ids": [
+            "ind_0483",
+            "ind_0211",
+            "ind_0420",
+            "ind_0118",
+            "ind_0131",
+            "ind_0475"
           ]
         }
       ],
       "bridge_fingerprints": [
         {
+          "asset_id": "ind_0236",
           "fingerprint": "@daily_task_earn_01",
           "type": "telegram_channel",
           "links_waves": [
@@ -599,6 +670,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0028",
           "fingerprint": "UA-9100402-1",
           "type": "tracking_id",
           "links_waves": [
@@ -608,6 +680,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0040",
           "fingerprint": "c90cc8f8355ad777e06998b5ae2bc8d4",
           "type": "favicon_hash",
           "links_waves": [
@@ -617,6 +690,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0384",
           "fingerprint": "task.deposit01@mockbank.example",
           "type": "upi_id",
           "links_waves": [
@@ -795,6 +869,12 @@
             "intl-parcel-release-04.example",
             "parcel-duty-pay-02.example",
             "courier-clearance-03.example"
+          ],
+          "domain_ids": [
+            "ind_0480",
+            "ind_0159",
+            "ind_0073",
+            "ind_0449"
           ]
         },
         {
@@ -806,6 +886,12 @@
             "india-customs-hold-05.example",
             "courier-clearance-07.example",
             "intl-parcel-release-08.example"
+          ],
+          "domain_ids": [
+            "ind_0034",
+            "ind_0175",
+            "ind_0144",
+            "ind_0333"
           ]
         },
         {
@@ -817,11 +903,19 @@
             "courier-clearance-11.example",
             "india-customs-hold-09.example",
             "intl-parcel-release-12.example"
+          ],
+          "domain_ids": [
+            "ind_0371",
+            "ind_0440",
+            "ind_0006",
+            "ind_0066",
+            "ind_0322"
           ]
         }
       ],
       "bridge_fingerprints": [
         {
+          "asset_id": "ind_0203",
           "fingerprint": "+91-00000-10008",
           "type": "phone",
           "links_waves": [
@@ -831,6 +925,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0167",
           "fingerprint": "UA-9100301-1",
           "type": "tracking_id",
           "links_waves": [
@@ -840,6 +935,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0390",
           "fingerprint": "e1713e25886f300b7cd176a9ac21b6da",
           "type": "favicon_hash",
           "links_waves": [
@@ -849,6 +945,7 @@
           "domains": 3
         },
         {
+          "asset_id": "ind_0319",
           "fingerprint": "parcel.duty02@mockbank.example",
           "type": "upi_id",
           "links_waves": [

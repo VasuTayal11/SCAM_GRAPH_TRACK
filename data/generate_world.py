@@ -456,10 +456,12 @@ for tid in order:
     ind = INDICATORS[tid]
     indicators_out.append({
         "id": NEW_ID[tid], "type": ind["type"], "value": ind["value"],
-        "first_seen": iso(ind["first_seen"]), "last_seen": iso(ind["last_seen"]),
+        "first_seen": iso(min(ind["first_seen"], SNAPSHOT)), "last_seen": iso(min(ind["last_seen"], SNAPSHOT)),
         "metadata": ind["metadata"],
     })
 
+for _o in OBS:  # nothing can be observed after the data snapshot
+    _o["observed_at"] = min(_o["observed_at"], SNAPSHOT)
 OBS.sort(key=lambda o: (o["observed_at"], o["src"], o["tgt"], o["relation"]))
 observations_out = [{
     "id": f"obs_{i + 1:05d}", "source_id": NEW_ID[o["src"]], "target_id": NEW_ID[o["tgt"]],
@@ -762,7 +764,8 @@ required_types = {"domain", "ip", "upi_id", "phone", "telegram_channel", "tracki
 assert required_types <= {i["type"] for i in W["indicators"]}
 
 for i in W["indicators"]:
-    assert i["first_seen"] <= i["last_seen"]
+    assert i["first_seen"] <= i["last_seen"] <= W["world_meta"]["snapshot_at"], i
+    assert i["first_seen"] <= W["world_meta"]["snapshot_at"]
     if i["type"] == "domain":
         assert re.fullmatch(r"[a-z0-9-]+\.example", i["value"]), i["value"]
     elif i["type"] == "ip":
