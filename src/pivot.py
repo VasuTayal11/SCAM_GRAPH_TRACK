@@ -107,11 +107,15 @@ def strong_reason(rel, n):
 
 
 class PivotEngine:
-    def __init__(self, world_path=DEFAULT_WORLD):
+    def __init__(self, world_path=DEFAULT_WORLD, feeds=None):
         if "answer_key" in os.path.basename(world_path).lower():
             raise ValueError("The investigation tool must never load the answer key.")
         with open(world_path, encoding="utf-8") as fh:
             world = json.load(fh)
+        self.feed_log = []
+        if feeds:  # new sightings merged in memory; data/world.json is never rewritten (see src/ingest.py)
+            from ingest import merge_feeds
+            world, self.feed_log = merge_feeds(world, feeds)
         self.by_id = {i["id"]: i for i in world["indicators"]}
         self.by_value = defaultdict(list)
         self.phone_digits = {}
@@ -451,6 +455,7 @@ def main():
     ap.add_argument("seed", help="domain, UPI ID, phone number (or any indicator value / id)")
     ap.add_argument("--type", dest="seed_type", help="restrict seed lookup to this indicator type")
     ap.add_argument("--world", default=DEFAULT_WORLD, help="path to world.json")
+    ap.add_argument("--feeds", action="store_true", help="also load new sightings committed in data/feeds/ (see src/ingest.py)")
     ap.add_argument("--max-hops", type=int, default=12)
     ap.add_argument("--min-conf", type=float, default=0.5)
     ap.add_argument("--hub-limit", type=int, default=8)
@@ -458,7 +463,9 @@ def main():
     ap.add_argument("--out", help="write the JSON result to this file")
     a = ap.parse_args()
     try:
-        eng = PivotEngine(a.world)
+        if a.feeds:
+            from ingest import feed_files
+        eng = PivotEngine(a.world, feeds=feed_files() if a.feeds else None)
         res = eng.pivot(a.seed, a.seed_type, a.max_hops, a.min_conf, a.hub_limit)
     except SeedNotFound as ex:
         print(f"error: {ex}", file=sys.stderr)

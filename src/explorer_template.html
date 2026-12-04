@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam Graph Explorer</title>
+<style>
+:root{--bg:#f7f7f4;--panel:#ffffff;--ink:#1d1d1b;--mute:#6b6a65;--line:#dcdbd4;--accent:#1f5fbf;--warn:#a15c00;--canvas:#fbfbf8}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--panel:#1f1f1c;--ink:#ecebe5;--mute:#9a9990;--line:#34332e;--accent:#6aa3ff;--warn:#e0a24a;--canvas:#121210}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:260px 1fr 380px;grid-template-rows:auto 1fr;min-height:0}
+header{grid-column:1/4;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}header span{color:var(--mute);font-size:12px}
+aside,section.side{background:var(--panel);overflow:auto;padding:12px;min-height:0}
+aside{border-right:1px solid var(--line)}section.side{border-left:1px solid var(--line)}
+#stage{position:relative;min-height:0;background:var(--canvas)}canvas{width:100%;height:100%;display:block;cursor:grab}
+h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+h2:first-child{margin-top:0}
+input[type=search]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+label.row{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.legend button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:4px 2px;color:var(--ink);cursor:pointer;font:inherit;border-radius:4px}
+.legend button:hover,.legend button.on{background:var(--bg)}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}.sq{border-radius:2px}
+input[type=range]{width:100%}
+.hint{color:var(--mute);font-size:12px}
+.chip{display:inline-block;padding:1px 7px;border-radius:99px;border:1px solid var(--line);font-size:11px;color:var(--mute);margin-right:6px;white-space:nowrap}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.tabs button{background:none;border:0;padding:7px 10px;color:var(--mute);cursor:pointer;font:inherit;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.item{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;background:var(--bg)}
+.item .v{font-weight:600;word-break:break-all;cursor:pointer;color:var(--accent)}
+.bar{height:5px;border-radius:3px;background:var(--line);margin:5px 0}.bar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.why{font-size:12.5px}.ev{font-size:12px;color:var(--mute);margin-top:4px;border-left:3px solid var(--line);padding-left:8px;display:none}
+.item.open .ev{display:block}.tog{font-size:11px;color:var(--mute);cursor:pointer;margin-top:4px;display:inline-block}
+.step{margin:0 0 10px;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.step b{display:block;font-size:13px}.step.x{border-style:dashed;background:var(--bg)}.step.end{border-color:var(--accent)}
+button.btn{font:inherit;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:4px 8px;border-radius:6px;font-size:12px;display:none;max-width:320px;word-break:break-all;z-index:3}
+.empty{color:var(--mute);padding:20px 4px}
+.note{font-size:12px;color:var(--warn);margin:6px 0}
+@media (max-width:1000px){body{grid-template-columns:1fr;grid-template-rows:auto auto 55vh auto}header{grid-column:1}aside{border:0;border-bottom:1px solid var(--line)}section.side{border:0}}
+</style>
+</head>
+<body>
+<header><h1>Scam Graph Explorer</h1><span id="meta"></span>
+<span>Maps infrastructure only: websites, payment IDs, phone numbers, channels. It never names or profiles a person. Fictional data.</span></header>
+<aside>
+  <h2>Find a seed</h2>
+  <input type="search" id="q" list="seeds" placeholder="domain, UPI ID, phone, ..." autocomplete="off">
+  <datalist id="seeds"></datalist>
+  <div class="hint" style="margin-top:4px">Or click any node in the graph.</div>
+  <h2>Pivot filters</h2>
+  <label class="hint" for="minc">Minimum confidence: <b id="mincv">0.50</b></label>
+  <input type="range" id="minc" min="0.5" max="1" step="0.01" value="0.5">
+  <label class="hint" for="hops">Maximum hops: <b id="hopsv">12</b></label>
+  <input type="range" id="hops" min="1" max="12" step="1" value="12">
+  <label class="row"><input type="checkbox" id="weak"> Show weak links (shared hosting etc.), dashed</label>
+  <h2>Campaigns the tool found</h2>
+  <div class="legend" id="legend"></div>
+  <h2>Shapes</h2>
+  <div class="hint"><span class="dot" style="display:inline-block;background:#888"></span> website &nbsp; <span class="dot sq" style="display:inline-block;background:#888"></span> fingerprint (UPI, phone, cert...) &nbsp; <span class="dot sq" style="display:inline-block;border:2px solid #888"></span> weak clue (IP, kit, JS)</div>
+  <div class="hint" style="margin-top:8px">Scroll to zoom, drag to pan. Greyed items are not connected to the selected seed at the current settings. New sightings from ingested feeds have a ring.</div>
+</aside>
+<div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
+<section class="side" id="side"><div class="empty">Select a node to see its connections, each with a reason, a confidence and its evidence.</div></section>
+
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+(function(){
+"use strict";
+const D=JSON.parse(document.getElementById('data').textContent);
+const N=D.nodes,E=D.edges,idx={};N.forEach((n,i)=>{idx[n.id]=i});
+const eById={};E.forEach(e=>{eById[e.id]=e});
+const TYPE={domain:"website",ip:"hosting IP",ssl_cert_hash:"TLS certificate",phone:"phone number",upi_id:"UPI ID",telegram_channel:"Telegram channel",tracking_id:"tracking ID",favicon_hash:"favicon",js_lib_hash:"JS library",phishing_kit_hash:"phishing kit"};
+const WEAKT=new Set(["ip","js_lib_hash","phishing_kit_hash"]);
+const PAL=["#1f77b4","#d62728","#2ca02c","#9467bd","#e08a00","#17a2b8","#c2185b","#6d4c41"];
+const cIdx={};D.campaigns.forEach((c,i)=>{cIdx[c.id]=i;c.color=PAL[i%PAL.length]});
+const GREY="#9a9a94";
+const col=n=>n.camp?D.campaigns[cIdx[n.camp]].color:GREY;
+document.getElementById('meta').textContent=D.meta.indicators+" indicators, "+D.meta.observations+" observations"+(D.meta.feeds.length?", plus feeds: "+D.meta.feeds.join(", "):"");
+
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),tip=document.getElementById('tip');
+let W=0,H=0,dpr=1,view={x:0,y:0,k:1};
+const X=new Float64Array(N.length),Y=new Float64Array(N.length);
+
+/* ---------- layout (strong links only, so hub IPs cannot make a hairball) ---------- */
+function layout(){
+  const strong=E.filter(e=>!e.weak),nC=D.campaigns.length;
+  N.forEach((n,i)=>{
+    let cx=0,cy=0,r=Math.sqrt(N.length)*9;
+    if(n.camp){const a=2*Math.PI*cIdx[n.camp]/nC;cx=Math.cos(a)*r*0.9;cy=Math.sin(a)*r*0.9}
+    else{const a=((i*2654435761)%1000)/1000*2*Math.PI;const rr=r*(1.25+((i*40503)%100)/100*0.55);cx=Math.cos(a)*rr;cy=Math.sin(a)*rr}
+    n.hx=cx;n.hy=cy;X[i]=cx+((i*7919)%97-48)*0.6;Y[i]=cy+((i*104729)%89-44)*0.6;
+  });
+  const VX=new Float64Array(N.length),VY=new Float64Array(N.length),L=strong.map(e=>[idx[e.s],idx[e.t]]);
+  for(let it=0;it<260;it++){
+    const cool=1-it/260;
+    for(let i=0;i<N.length;i++){
+      for(let j=i+1;j<N.length;j++){
+        let dx=X[i]-X[j],dy=Y[i]-Y[j],d2=dx*dx+dy*dy;if(d2>14000)continue;if(d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1}
+        const f=260/d2;VX[i]+=dx*f;VY[i]+=dy*f;VX[j]-=dx*f;VY[j]-=dy*f;
+      }
+    }
+    for(const [a,b] of L){const dx=X[b]-X[a],dy=Y[b]-Y[a],d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-26)*0.012;VX[a]+=dx/d*f*d*0.1;VY[a]+=dy/d*f*d*0.1;VX[b]-=dx/d*f*d*0.1;VY[b]-=dy/d*f*d*0.1}
+    for(let i=0;i<N.length;i++){VX[i]+=(N[i].hx-X[i])*0.004;VY[i]+=(N[i].hy-Y[i])*0.004;X[i]+=Math.max(-8,Math.min(8,VX[i]))*cool;Y[i]+=Math.max(-8,Math.min(8,VY[i]))*cool;VX[i]*=0.55;VY[i]*=0.55}
+  }
+}
+layout();
+
+function fit(){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<N.length;i++){x0=Math.min(x0,X[i]);x1=Math.max(x1,X[i]);y0=Math.min(y0,Y[i]);y1=Math.max(y1,Y[i])}
+  const k=Math.min(W/(x1-x0+80),H/(y1-y0+80));view.k=k;view.x=W/2-(x0+x1)/2*k;view.y=H/2-(y0+y1)/2*k;
+}
+function resize(){const r=cv.parentElement.getBoundingClientRect();dpr=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;draw()}
+
+/* ---------- state ---------- */
+const S={sel:null,minc:0.5,hops:12,weak:false,camp:null,hover:-1};
+let hi=null; // {map: id->[conf,hop,edge]}
+function computeHi(){
+  if(!S.sel){hi=null;return}
+  const p=D.pivots[S.sel];hi={map:{},edges:new Set()};
+  hi.map[S.sel]=[1,0,null];
+  p.c.forEach(c=>{if(c[1]>=S.minc&&c[2]<=S.hops){hi.map[c[0]]=[c[1],c[2],c[3]]}});
+  Object.keys(hi.map).forEach(id=>{const via=hi.map[id][2];if(via)hi.edges.add(via)});
+  // include every strong edge whose two ends are both highlighted
+  E.forEach(e=>{if(!e.weak&&hi.map[e.s]&&hi.map[e.t])hi.edges.add(e.id)});
+  (p.w||[]).forEach(w=>{hi.map[w]=hi.map[w]||[0,-1,null]});
+  (p.n||[]).forEach(w=>{hi.map[w]=hi.map[w]||[0,-1,null]});
+}
+
+/* ---------- drawing ---------- */
+function shape(i,r,fill,stroke,hollow){
+  const t=N[i].type,x=X[i],y=Y[i];ctx.beginPath();
+  if(t==="domain")ctx.arc(x,y,r,0,6.2832);else ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);
+  if(hollow){ctx.lineWidth=1.6/view.k;ctx.strokeStyle=fill;ctx.stroke()}else{ctx.fillStyle=fill;ctx.fill()}
+  if(stroke){ctx.lineWidth=1.8/view.k;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  ctx.setTransform(dpr*view.k,0,0,dpr*view.k,dpr*view.x,dpr*view.y);
+  const dim=!!hi,ink=getComputedStyle(document.body).getPropertyValue('--ink').trim()||"#222";
+  const campOK=n=>!S.camp||n.camp===S.camp;
+  // edges
+  E.forEach(e=>{
+    if(e.weak&&!S.weak)return;
+    const a=idx[e.s],b=idx[e.t],on=hi&&hi.edges.has(e.id);
+    if(hi&&!on&&!(e.weak&&hi.map[e.s]&&hi.map[e.t]))return;
+    ctx.beginPath();ctx.moveTo(X[a],Y[a]);ctx.lineTo(X[b],Y[b]);
+    if(e.weak){ctx.setLineDash([3/view.k,3/view.k]);ctx.globalAlpha=dim?.5:.22}else{ctx.setLineDash([]);ctx.globalAlpha=on?.95:(dim?.05:.35)}
+    ctx.strokeStyle=on?ink:GREY;ctx.lineWidth=(on?1.6:.8)/view.k;ctx.stroke();ctx.setLineDash([]);
+  });
+  ctx.globalAlpha=1;
+  // nodes
+  for(let i=0;i<N.length;i++){
+    const n=N[i],h=hi&&hi.map[n.id],weakT=WEAKT.has(n.type);
+    let r=(n.type==="domain"?4.2:3.4)/Math.sqrt(Math.max(view.k,.6)),a=1;
+    if(dim){if(h&&h[1]>=0){a=1;r*=1.25}else if(h){a=.55}else a=.1}
+    if(!campOK(n))a*=.12;
+    ctx.globalAlpha=a;
+    shape(i,r,col(n),n.id===S.sel?ink:null,weakT);
+    if(n.new){ctx.globalAlpha=Math.min(1,a+.2);ctx.beginPath();ctx.arc(X[i],Y[i],r*1.9,0,6.2832);ctx.lineWidth=1.2/view.k;ctx.strokeStyle="#e0a24a";ctx.stroke()}
+  }
+  ctx.globalAlpha=1;
+  // labels for the selection
+  if(hi&&view.k>0.5){
+    ctx.font=(11/view.k)+"px system-ui,sans-serif";ctx.fillStyle=ink;
+    Object.keys(hi.map).forEach(id=>{const h=hi.map[id];if(h[1]>=0&&(h[1]<=1||id===S.sel)){const i=idx[id];ctx.fillText(N[i].value.slice(0,28),X[i]+7/view.k,Y[i]-6/view.k)}});
+  }
+}
+
+/* ---------- interaction ---------- */
+function toWorld(px,py){return [(px-view.x)/view.k,(py-view.y)/view.k]}
+function pick(px,py){const [wx,wy]=toWorld(px,py);let best=-1,bd=(10/view.k)**2;for(let i=0;i<N.length;i++){const dx=X[i]-wx,dy=Y[i]-wy,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}return best}
+let drag=null,moved=false;
+cv.addEventListener('mousedown',e=>{drag={x:e.offsetX,y:e.offsetY,vx:view.x,vy:view.y};moved=false;cv.style.cursor='grabbing'});
+window.addEventListener('mouseup',()=>{drag=null;cv.style.cursor='grab'});
+cv.addEventListener('mousemove',e=>{
+  if(drag){const dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;draw();return}
+  const i=pick(e.offsetX,e.offsetY);
+  if(i>=0){const n=N[i];tip.style.display='block';tip.style.left=Math.min(e.offsetX+12,W-330)+'px';tip.style.top=(e.offsetY+12)+'px';
+    tip.textContent=TYPE[n.type]+": "+n.value+(n.camp?"  |  "+D.campaigns[cIdx[n.camp]].name:"  |  not in a campaign")}else tip.style.display='none';
+});
+cv.addEventListener('mouseleave',()=>{tip.style.display='none'});
+cv.addEventListener('click',e=>{if(moved)return;const i=pick(e.offsetX,e.offsetY);if(i>=0)select(N[i].id)});
+cv.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(-e.deltaY*0.0015),[wx,wy]=toWorld(e.offsetX,e.offsetY);view.k=Math.max(.15,Math.min(8,view.k*f));view.x=e.offsetX-wx*view.k;view.y=e.offsetY-wy*view.k;draw()},{passive:false});
+window.addEventListener('resize',()=>{resize()});
+
+/* ---------- side panel (all text via textContent: data is never treated as markup) ---------- */
+const side=document.getElementById('side');
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+let tab="links";
+function renderSide(){
+  side.textContent="";
+  if(!S.sel){side.appendChild(el('div','empty',"Select a node to see its connections, each with a reason, a confidence and its evidence."));return}
+  const n=N[idx[S.sel]],p=D.pivots[S.sel];
+  side.appendChild(el('div','chip',TYPE[n.type]));
+  const v=el('div',null,n.value);v.style.cssText="font-weight:700;font-size:15px;word-break:break-all;margin:6px 0 2px";side.appendChild(v);
+  side.appendChild(el('div','hint',"first seen "+n.first+", last seen "+n.last+(n.camp?"  |  campaign: "+D.campaigns[cIdx[n.camp]].name:"  |  not in any campaign")));
+  const act=el('div');act.style.margin="8px 0";const dl=el('button','btn',"Download these links (JSON)");dl.onclick=download;act.appendChild(dl);side.appendChild(act);
+  const t=el('div','tabs');
+  [["links","Connections"],["walk","Walkthrough"]].forEach(([k,l])=>{const b=el('button',tab===k?'on':'',l);b.onclick=()=>{tab=k;renderSide()};t.appendChild(b)});
+  side.appendChild(t);
+  if(tab==="links")renderLinks(n,p);else renderWalk(n);
+}
+function linkItem(id,conf,hop,eid,extra){
+  const m=N[idx[id]],e=eid?eById[eid]:null,it=el('div','item');
+  const top=el('div');top.appendChild(el('span','chip',TYPE[m.type]));if(hop>0)top.appendChild(el('span','chip',"hop "+hop));
+  if(extra)top.appendChild(el('span','chip',extra));it.appendChild(top);
+  const v=el('div','v',m.value);v.onclick=()=>select(id);it.appendChild(v);
+  if(conf>0){const b=el('div','bar'),i=document.createElement('i');i.style.width=Math.round(conf*100)+'%';b.appendChild(i);it.appendChild(b);
+    it.appendChild(el('div','hint',"confidence "+conf.toFixed(2)+" ("+(conf>=.8?"high":conf>=.6?"medium":"low")+")"))}
+  if(e){it.appendChild(el('div','why',e.reason));const tg=el('span','tog',"show evidence");tg.onclick=()=>{it.classList.toggle('open');tg.textContent=it.classList.contains('open')?"hide evidence":"show evidence"};it.appendChild(tg);
+    it.appendChild(el('div','ev',e.ev+"  ["+e.id+", observed "+e.at+"]"))}
+  return it;
+}
+function renderLinks(n,p){
+  const rows=p.c.filter(c=>c[1]>=S.minc&&c[2]<=S.hops).sort((a,b)=>a[2]-b[2]||b[1]-a[1]);
+  if(WEAKT.has(n.type)){
+    side.appendChild(el('div','note',"This is a weak clue: "+p.nn+" site(s) share it. Sharing hosting, a kit or a common library is not evidence the sites are related, so nothing is followed from here."));
+    (p.n||[]).slice(0,25).forEach(id=>side.appendChild(linkItem(id,0,0,null,"shares it, not followed")));return;
+  }
+  side.appendChild(el('div','hint',rows.length+" connected indicator(s) at confidence >= "+S.minc.toFixed(2)+", up to "+S.hops+" hop(s)."));
+  if(!rows.length)side.appendChild(el('div','empty',"No strong fingerprint links this seed to anything else. That means no evidence of a link in this dataset, not that it is safe."));
+  rows.forEach(c=>side.appendChild(linkItem(c[0],c[1],c[2],c[3])));
+  if(p.w&&p.w.length){const h=el('h2',null,"Set aside: weak shared infrastructure ("+p.w.length+")");side.appendChild(h);
+    p.w.forEach(id=>{const m=N[idx[id]];const it=el('div','item');it.style.opacity=.85;it.appendChild(el('span','chip',TYPE[m.type]));const v=el('div','v',m.value);v.onclick=()=>select(id);it.appendChild(v);
+      const e=E.find(x=>x.s===id||x.t===id);if(e)it.appendChild(el('div','why',e.reason));side.appendChild(it)})}
+}
+function renderWalk(n){
+  const w=D.walk[n.id];
+  if(!w){side.appendChild(el('div','empty',"The step-by-step walkthrough is generated for website, UPI ID and phone seeds. Pick one of those."));return}
+  side.appendChild(el('div','hint',"A rule-based narrator (no AI model, no network). Each step comes from recorded observations."));
+  w.forEach((s,i)=>{const d=el('div','step'+(s[2]==="not_followed"||s[2]==="suppressed"?" x":"")+(s[2]==="conclusion"?" end":""));
+    d.appendChild(el('b',null,(i+1)+". "+s[0]+(s[3]?"  (confidence "+Number(s[3]).toFixed(2)+")":"")));d.appendChild(el('span',null,s[1]));side.appendChild(d)});
+}
+function download(){
+  const n=N[idx[S.sel]],p=D.pivots[S.sel];
+  const out={seed:{id:n.id,type:n.type,value:n.value},min_confidence:S.minc,max_hops:S.hops,
+    connections:p.c.filter(c=>c[1]>=S.minc&&c[2]<=S.hops).map(c=>{const m=N[idx[c[0]]],e=eById[c[3]];return {type:m.type,value:m.value,hop:c[2],confidence:c[1],reason:e&&e.reason,evidence:e&&e.ev,observation_id:c[3]}}),
+    note:"Infrastructure only. Verify against originating records before acting."};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));a.download="pivot_"+n.id+".json";a.click();URL.revokeObjectURL(a.href);
+}
+function zoomToSel(){
+  if(!hi)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,c=0;
+  Object.keys(hi.map).forEach(id=>{if(hi.map[id][1]<0)return;const i=idx[id];c++;x0=Math.min(x0,X[i]);x1=Math.max(x1,X[i]);y0=Math.min(y0,Y[i]);y1=Math.max(y1,Y[i])});
+  if(c<2){const i=idx[S.sel];view.k=Math.max(view.k,1.5);view.x=W/2-X[i]*view.k;view.y=H/2-Y[i]*view.k;return}
+  const k=Math.min(W/(x1-x0+120),H/(y1-y0+120),4);view.k=k;view.x=W/2-(x0+x1)/2*k;view.y=H/2-(y0+y1)/2*k;
+}
+function select(id){S.sel=id;computeHi();renderSide();zoomToSel();draw()}
+
+/* ---------- controls ---------- */
+const q=document.getElementById('q'),dl=document.getElementById('seeds');
+N.filter(n=>["domain","upi_id","phone"].includes(n.type)).forEach(n=>{const o=document.createElement('option');o.value=n.value;dl.appendChild(o)});
+function findSeed(v){v=v.trim().toLowerCase();if(!v)return;const n=N.find(n=>n.value.toLowerCase()===v||n.id===v||n.value.replace(/\D/g,"")===v.replace(/\D/g,"")&&n.type==="phone"&&v.replace(/\D/g,"").length>6);if(n)select(n.id)}
+q.addEventListener('change',()=>findSeed(q.value));q.addEventListener('keydown',e=>{if(e.key==='Enter')findSeed(q.value)});
+const mc=document.getElementById('minc'),hp=document.getElementById('hops'),wk=document.getElementById('weak');
+mc.oninput=()=>{S.minc=+mc.value;document.getElementById('mincv').textContent=S.minc.toFixed(2);computeHi();renderSide();draw()};
+hp.oninput=()=>{S.hops=+hp.value;document.getElementById('hopsv').textContent=S.hops;computeHi();renderSide();draw()};
+wk.onchange=()=>{S.weak=wk.checked;draw()};
+const lg=document.getElementById('legend');
+function legend(){lg.textContent="";
+  D.campaigns.forEach(c=>{const b=el('button',S.camp===c.id?'on':'');const d=el('span','dot');d.style.background=c.color;b.appendChild(d);b.appendChild(el('span',null,c.name+" ("+c.size+")"));b.onclick=()=>{S.camp=S.camp===c.id?null:c.id;legend();draw()};lg.appendChild(b)});
+  const g=el('div','hint',"Grey: not placed in any campaign (standalone sites, shared infrastructure, decoys).");g.style.marginTop="4px";lg.appendChild(g)}
+legend();
+resize();fit();draw();
+const hash=decodeURIComponent(location.hash.slice(1));if(hash)findSeed(hash);
+})();
+</script>
+</body>
+</html>
