@@ -1,0 +1,997 @@
+{
+  "schema_version": "1.0",
+  "case_id": "CASE-9B26FF17",
+  "status": "operation_found",
+  "verdict": "Likely coordinated operation (infrastructure link)",
+  "headline": "Parivahan e-Challan Fine Payment: 14 websites, 3 payment IDs, 3 phone numbers",
+  "summary": {
+    "plain_language": "This case file describes one connected operation: 14 websites, 3 UPI payment IDs, 3 phone numbers and 3 Telegram channels, tied together by shared tracking codes, certificates, payment IDs and phone numbers. The pages present themselves as “Parivahan e-Challan Fine Payment”. The sites appeared in 3 waves between 05 Jan 2026 and 05 Jun 2026, about every 51 days. Each wave replaced the last but re-used some of the same payment IDs, phone numbers or tracking codes, which is how the waves can be linked. None of the 14 sites has been seen since 05 Jun 2026, so they may already be offline; keeping records matters as much as takedown. Confidence that these items belong together: High. This is a finding about websites, payment IDs and phone numbers only; it does not identify any person.",
+    "at_a_glance": {
+      "websites": 14,
+      "websites_recently_active": 0,
+      "upi_ids": 3,
+      "phone_numbers": 3,
+      "telegram_channels": 3,
+      "tracking_ids": 3,
+      "certificates": 3,
+      "favicons": 3,
+      "supporting_ips": 3,
+      "waves": 3,
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-06-05T17:16:47Z",
+      "days_between_waves": 51
+    },
+    "confidence": {
+      "level": "High",
+      "weakest_link": 0.75,
+      "share_at_or_above_0.80": 0.903,
+      "independent_evidence_kinds": 6,
+      "explanation": "6 different kinds of shared evidence connect these items; 90% of the links score 0.80 or higher and the weakest scores 0.75. This is confidence that the items belong together, not proof of intent."
+    }
+  },
+  "confidence_meaning": "Per-item confidence = strength of the weakest link on the chain from the starting point to that item (1.00 strongest). 'how_linked' describes the last link.",
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Stop the money",
+      "who": [
+        {
+          "role": "Payment service banks (UPI)",
+          "targets": [
+            {
+              "entity": "MockBank Ltd",
+              "count": 1,
+              "items": [
+                "challan.pay01@mockbank.example"
+              ]
+            },
+            {
+              "entity": "FakePSP Payments",
+              "count": 1,
+              "items": [
+                "challan.pay02@fakepsp.example"
+              ]
+            },
+            {
+              "entity": "TestUPI Bank",
+              "count": 1,
+              "items": [
+                "challan.pay03@testupi.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 05 Jan 2026 to 05 Jun 2026.",
+      "why": "Every one of these IDs was seen collecting payments on a site of this operation.",
+      "indicator_ids": [
+        "ind_0008",
+        "ind_0318",
+        "ind_0012"
+      ]
+    },
+    {
+      "priority": 2,
+      "title": "Take the sites down, then watch for copies",
+      "who": [
+        {
+          "role": "Domain registrars",
+          "targets": [
+            {
+              "entity": "Bytegate Domains",
+              "count": 4,
+              "items": [
+                "echallan-gov-pay-06.example",
+                "traffic-challan-pay-07.example",
+                "vahan-penalty-08.example",
+                "echallan-gov-pay-02.example"
+              ]
+            },
+            {
+              "entity": "QuickReg Services",
+              "count": 4,
+              "items": [
+                "parivahan-fine-09.example",
+                "parivahan-fine-05.example",
+                "vahan-penalty-04.example",
+                "traffic-challan-pay-03.example"
+              ]
+            },
+            {
+              "entity": "IndiaReg Mock Ltd",
+              "count": 3,
+              "items": [
+                "echallan-gov-pay-10.example",
+                "traffic-challan-pay-11.example",
+                "echallan-gov-pay-14.example"
+              ]
+            },
+            {
+              "entity": "NameHarbor Registrar",
+              "count": 3,
+              "items": [
+                "parivahan-fine-01.example",
+                "parivahan-fine-13.example",
+                "vahan-penalty-12.example"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Hosting providers",
+          "targets": [
+            {
+              "entity": "Cloudnest Hosting",
+              "count": 8,
+              "items": [
+                "echallan-gov-pay-06.example",
+                "parivahan-fine-01.example",
+                "traffic-challan-pay-07.example",
+                "vahan-penalty-08.example",
+                "parivahan-fine-05.example",
+                "vahan-penalty-04.example",
+                "echallan-gov-pay-02.example",
+                "traffic-challan-pay-03.example"
+              ]
+            },
+            {
+              "entity": "Veloxhost India",
+              "count": 4,
+              "items": [
+                "echallan-gov-pay-10.example",
+                "traffic-challan-pay-11.example",
+                "parivahan-fine-09.example",
+                "vahan-penalty-12.example"
+              ]
+            },
+            {
+              "entity": "Mistral Datacentre",
+              "count": 2,
+              "items": [
+                "echallan-gov-pay-14.example",
+                "parivahan-fine-13.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Ask whether the 14 sites are still live (none seen since 05 Jun 2026), suspend any that are, and keep registration and hosting logs. New sites appeared about every 51 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs.",
+      "why": "These are the pages victims are sent to. Do not block hosting IPs: see Cautions.",
+      "indicator_ids": [
+        "ind_0030",
+        "ind_0095",
+        "ind_0172",
+        "ind_0197",
+        "ind_0209",
+        "ind_0249",
+        "ind_0324",
+        "ind_0361",
+        "ind_0381",
+        "ind_0386",
+        "ind_0427",
+        "ind_0455",
+        "ind_0461",
+        "ind_0484"
+      ]
+    },
+    {
+      "priority": 3,
+      "title": "Cut the contact lines",
+      "who": [
+        {
+          "role": "Telecom operators (by circle)",
+          "targets": [
+            {
+              "entity": "Karnataka circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10001"
+              ]
+            },
+            {
+              "entity": "UP East circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10002"
+              ]
+            },
+            {
+              "entity": "Delhi circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10003"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Telegram",
+          "targets": [
+            {
+              "entity": "Channel review team",
+              "count": 3,
+              "items": [
+                "@pv_fine_help_01",
+                "@pv_fine_help_02",
+                "@pv_fine_help_03"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels.",
+      "why": "Victims are told to call, message or join these; they connect the waves to each other.",
+      "indicator_ids": [
+        "ind_0074",
+        "ind_0306",
+        "ind_0135",
+        "ind_0255",
+        "ind_0314",
+        "ind_0022"
+      ]
+    }
+  ],
+  "who_acts_on_what": [
+    {
+      "role": "Payment service banks",
+      "acts_on": "3 UPI IDs",
+      "request": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 05 Jan 2026 to 05 Jun 2026."
+    },
+    {
+      "role": "Domain registrars and hosting providers",
+      "acts_on": "14 sites",
+      "request": "Ask whether the 14 sites are still live (none seen since 05 Jun 2026), suspend any that are, and keep registration and hosting logs. New sites appeared about every 51 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs."
+    },
+    {
+      "role": "Telecom operators and Telegram",
+      "acts_on": "3 numbers, 3 channels",
+      "request": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels."
+    },
+    {
+      "role": "Investigating officer / cyber-crime cell",
+      "acts_on": "the whole case",
+      "request": "Register one linked case. A complaint that mentions any item in this file belongs to this operation. Use this file as the evidence index and send the JSON to the teams above."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-01-05",
+      "kind": "wave",
+      "event": "Wave 1 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example traffic-challan-pay-03.example).",
+      "refs": [
+        "ind_0484",
+        "ind_0427",
+        "ind_0172"
+      ]
+    },
+    {
+      "date": "2026-03-04",
+      "kind": "wave",
+      "event": "Wave 2 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example parivahan-fine-05.example).",
+      "refs": [
+        "ind_0386",
+        "ind_0381",
+        "ind_0030"
+      ]
+    },
+    {
+      "date": "2026-03-06",
+      "kind": "reuse",
+      "event": "A wave-2 site (parivahan-fine-05.example) re-uses the analytics tracking id UA-9100101-1 first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0386",
+        "ind_0082"
+      ],
+      "observation_id": "obs_00203"
+    },
+    {
+      "date": "2026-04-02",
+      "kind": "reuse",
+      "event": "A wave-2 site (vahan-penalty-08.example) re-uses the phone number +91-00000-10001 first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0381",
+        "ind_0074"
+      ],
+      "observation_id": "obs_00273"
+    },
+    {
+      "date": "2026-04-18",
+      "kind": "wave",
+      "event": "Wave 3 begins: 6 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example parivahan-fine-09.example).",
+      "refs": [
+        "ind_0324",
+        "ind_0095",
+        "ind_0461"
+      ]
+    },
+    {
+      "date": "2026-04-30",
+      "kind": "reuse",
+      "event": "A wave-3 site (traffic-challan-pay-11.example) re-uses the tls certificate b381b2f4b5b0783fb82d...a08121a5 first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0209",
+        "ind_0290"
+      ],
+      "observation_id": "obs_00361"
+    },
+    {
+      "date": "2026-05-26",
+      "kind": "reuse",
+      "event": "A wave-3 site (echallan-gov-pay-10.example) re-uses the upi payment id challan.pay02@fakeps....example first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0095",
+        "ind_0318"
+      ],
+      "observation_id": "obs_00445"
+    },
+    {
+      "date": "2026-06-05",
+      "kind": "latest",
+      "event": "Most recent sighting of any item in this operation.",
+      "refs": []
+    },
+    {
+      "date": "2026-08-01",
+      "kind": "snapshot",
+      "event": "Data snapshot: 0 sites seen within the previous 30 days.",
+      "refs": []
+    }
+  ],
+  "indicators": [
+    {
+      "id": "ind_0484",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "traffic-challan-pay-03.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on traffic-challan-pay-03.example asks visitors to pay to UPI ID challan.pay01@mockbank.example.",
+      "observation_id": "obs_00103",
+      "observed_at": "2026-01-21T13:54:06Z",
+      "linked_through": "challan.pay01@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-01-05T05:44:27Z",
+      "last_seen": "2026-02-09T05:44:27Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "QuickReg Services",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0427",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "vahan-penalty-04.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of vahan-penalty-04.example lists helpline number +91-00000-10001.",
+      "observation_id": "obs_00111",
+      "observed_at": "2026-01-28T19:22:29Z",
+      "linked_through": "+91-00000-10001",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-01-06T12:06:22Z",
+      "last_seen": "2026-02-11T12:06:22Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "QuickReg Services",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0172",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "parivahan-fine-01.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of parivahan-fine-01.example lists helpline number +91-00000-10001.",
+      "observation_id": "obs_00096",
+      "observed_at": "2026-01-12T20:18:33Z",
+      "linked_through": "+91-00000-10001",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-01-08T07:08:47Z",
+      "last_seen": "2026-02-05T07:08:47Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0455",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "echallan-gov-pay-02.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of echallan-gov-pay-02.example contains analytics tag UA-9100101-1.",
+      "observation_id": "obs_00099",
+      "observed_at": "2026-01-19T00:22:32Z",
+      "linked_through": "UA-9100101-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-01-08T07:32:38Z",
+      "last_seen": "2026-02-02T07:32:38Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "Bytegate Domains",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0386",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "parivahan-fine-05.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parivahan-fine-05.example contains analytics tag UA-9100101-1.",
+      "observation_id": "obs_00203",
+      "observed_at": "2026-03-06T15:17:01Z",
+      "linked_through": "UA-9100101-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-03-04T09:53:40Z",
+      "last_seen": "2026-04-17T09:53:40Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "QuickReg Services",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0381",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "vahan-penalty-08.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of vahan-penalty-08.example lists helpline number +91-00000-10001.",
+      "observation_id": "obs_00273",
+      "observed_at": "2026-04-02T03:32:16Z",
+      "linked_through": "+91-00000-10001",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-03-06T02:38:40Z",
+      "last_seen": "2026-04-05T02:38:40Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "Bytegate Domains",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0030",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "echallan-gov-pay-06.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of echallan-gov-pay-06.example contains analytics tag UA-9100102-1.",
+      "observation_id": "obs_00257",
+      "observed_at": "2026-03-24T18:42:02Z",
+      "linked_through": "UA-9100102-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-03-06T07:49:18Z",
+      "last_seen": "2026-04-02T07:49:18Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "Bytegate Domains",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0197",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "traffic-challan-pay-07.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on traffic-challan-pay-07.example asks visitors to pay to UPI ID challan.pay02@fakepsp.example.",
+      "observation_id": "obs_00307",
+      "observed_at": "2026-04-09T12:51:10Z",
+      "linked_through": "challan.pay02@fakepsp.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-03-06T11:10:23Z",
+      "last_seen": "2026-04-11T11:10:23Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "Bytegate Domains",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0324",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "parivahan-fine-09.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "4 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parivahan-fine-09.example contains analytics tag UA-9100103-1.",
+      "observation_id": "obs_00357",
+      "observed_at": "2026-04-28T07:40:06Z",
+      "linked_through": "UA-9100103-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-04-18T01:51:20Z",
+      "last_seen": "2026-05-25T01:51:20Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "QuickReg Services",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0095",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "echallan-gov-pay-10.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on echallan-gov-pay-10.example asks visitors to pay to UPI ID challan.pay02@fakepsp.example.",
+      "observation_id": "obs_00445",
+      "observed_at": "2026-05-26T10:40:01Z",
+      "linked_through": "challan.pay02@fakepsp.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-04-20T06:41:31Z",
+      "last_seen": "2026-05-27T06:41:31Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0461",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "vahan-penalty-12.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of vahan-penalty-12.example lists helpline number +91-00000-10003.",
+      "observation_id": "obs_00407",
+      "observed_at": "2026-05-14T02:56:55Z",
+      "linked_through": "+91-00000-10003",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-04-23T15:05:48Z",
+      "last_seen": "2026-05-19T15:05:48Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0209",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "traffic-challan-pay-11.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on traffic-challan-pay-11.example presented a certificate with fingerprint b381b2f4b5b0783fb82d8241fa650962e6108cacd7bdd88f526dfb56a08121a5.",
+      "observation_id": "obs_00361",
+      "observed_at": "2026-04-30T10:26:52Z",
+      "linked_through": "b381b2f4b5b0783fb82d8241fa650962e6108cacd7bdd88f526dfb56a08121a5",
+      "link_kind": "TLS cert used by",
+      "first_seen": "2026-04-23T17:16:47Z",
+      "last_seen": "2026-06-05T17:16:47Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0361",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "parivahan-fine-13.example",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "4 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parivahan-fine-13.example contains analytics tag UA-9100103-1.",
+      "observation_id": "obs_00392",
+      "observed_at": "2026-05-10T05:23:52Z",
+      "linked_through": "UA-9100103-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-04-26T19:32:47Z",
+      "last_seen": "2026-05-25T19:32:47Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0249",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "echallan-gov-pay-14.example",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "4 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of echallan-gov-pay-14.example contains analytics tag UA-9100103-1.",
+      "observation_id": "obs_00381",
+      "observed_at": "2026-05-05T05:26:20Z",
+      "linked_through": "UA-9100103-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-04-28T00:18:46Z",
+      "last_seen": "2026-06-01T00:18:46Z",
+      "page_title": "Parivahan e-Challan Fine Payment",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0008",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "challan.pay01@mockbank.example",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on parivahan-fine-01.example asks visitors to pay to UPI ID challan.pay01@mockbank.example.",
+      "observation_id": "obs_00090",
+      "observed_at": "2026-01-09T17:51:45Z",
+      "linked_through": "parivahan-fine-01.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-01-21T13:54:06Z",
+      "psp_bank": "MockBank Ltd"
+    },
+    {
+      "id": "ind_0318",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "challan.pay02@fakepsp.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on parivahan-fine-05.example asks visitors to pay to UPI ID challan.pay02@fakepsp.example.",
+      "observation_id": "obs_00296",
+      "observed_at": "2026-04-07T14:46:48Z",
+      "linked_through": "parivahan-fine-05.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-02-24T00:00:00Z",
+      "last_seen": "2026-05-26T10:40:01Z",
+      "psp_bank": "FakePSP Payments"
+    },
+    {
+      "id": "ind_0012",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "challan.pay03@testupi.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "4 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on traffic-challan-pay-11.example asks visitors to pay to UPI ID challan.pay03@testupi.example.",
+      "observation_id": "obs_00396",
+      "observed_at": "2026-05-11T07:02:10Z",
+      "linked_through": "traffic-challan-pay-11.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-04-15T00:00:00Z",
+      "last_seen": "2026-05-19T16:34:41Z",
+      "psp_bank": "TestUPI Bank"
+    },
+    {
+      "id": "ind_0074",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10001",
+      "strength": "starting point",
+      "confidence": 1.0,
+      "how_linked": "Starting point you provided.",
+      "evidence": "Seed of the investigation.",
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-04-02T03:32:16Z",
+      "telecom_circle": "Karnataka"
+    },
+    {
+      "id": "ind_0306",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10002",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of vahan-penalty-08.example lists helpline number +91-00000-10002.",
+      "observation_id": "obs_00255",
+      "observed_at": "2026-03-24T12:44:31Z",
+      "linked_through": "vahan-penalty-08.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-02-24T00:00:00Z",
+      "last_seen": "2026-03-24T12:44:31Z",
+      "telecom_circle": "UP East"
+    },
+    {
+      "id": "ind_0135",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10003",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of parivahan-fine-09.example lists helpline number +91-00000-10003.",
+      "observation_id": "obs_00430",
+      "observed_at": "2026-05-22T22:17:10Z",
+      "linked_through": "parivahan-fine-09.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-04-15T00:00:00Z",
+      "last_seen": "2026-05-22T22:17:10Z",
+      "telecom_circle": "Delhi"
+    },
+    {
+      "id": "ind_0255",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@pv_fine_help_01",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on vahan-penalty-04.example links to Telegram channel @pv_fine_help_01.",
+      "observation_id": "obs_00120",
+      "observed_at": "2026-02-01T12:51:25Z",
+      "linked_through": "vahan-penalty-04.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-02-01T12:51:25Z"
+    },
+    {
+      "id": "ind_0314",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@pv_fine_help_02",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on vahan-penalty-08.example links to Telegram channel @pv_fine_help_02.",
+      "observation_id": "obs_00238",
+      "observed_at": "2026-03-19T05:09:23Z",
+      "linked_through": "vahan-penalty-08.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-02-24T00:00:00Z",
+      "last_seen": "2026-04-08T15:33:49Z"
+    },
+    {
+      "id": "ind_0022",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@pv_fine_help_03",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on traffic-challan-pay-11.example links to Telegram channel @pv_fine_help_03.",
+      "observation_id": "obs_00379",
+      "observed_at": "2026-05-04T08:48:24Z",
+      "linked_through": "traffic-challan-pay-11.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-04-15T00:00:00Z",
+      "last_seen": "2026-05-04T08:48:24Z"
+    },
+    {
+      "id": "ind_0082",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100101-1",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parivahan-fine-01.example contains analytics tag UA-9100101-1.",
+      "observation_id": "obs_00091",
+      "observed_at": "2026-01-09T20:10:33Z",
+      "linked_through": "parivahan-fine-01.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-03-06T15:17:01Z"
+    },
+    {
+      "id": "ind_0126",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100102-1",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parivahan-fine-05.example contains analytics tag UA-9100102-1.",
+      "observation_id": "obs_00223",
+      "observed_at": "2026-03-13T17:55:36Z",
+      "linked_through": "parivahan-fine-05.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-02-24T00:00:00Z",
+      "last_seen": "2026-03-24T18:42:02Z"
+    },
+    {
+      "id": "ind_0186",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100103-1",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "4 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of echallan-gov-pay-10.example contains analytics tag UA-9100103-1.",
+      "observation_id": "obs_00373",
+      "observed_at": "2026-05-03T03:17:58Z",
+      "linked_through": "echallan-gov-pay-10.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-04-15T00:00:00Z",
+      "last_seen": "2026-05-10T05:23:52Z"
+    },
+    {
+      "id": "ind_0487",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "83f1b84edb611410c69b6fe5f6d9cd351bf692f40683d9f6f7d0c75e8222558b",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on echallan-gov-pay-02.example presented a certificate with fingerprint 83f1b84edb611410c69b6fe5f6d9cd351bf692f40683d9f6f7d0c75e8222558b.",
+      "observation_id": "obs_00114",
+      "observed_at": "2026-01-30T02:54:37Z",
+      "linked_through": "echallan-gov-pay-02.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-01-30T02:54:37Z"
+    },
+    {
+      "id": "ind_0290",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "b381b2f4b5b0783fb82d8241fa650962e6108cacd7bdd88f526dfb56a08121a5",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on echallan-gov-pay-06.example presented a certificate with fingerprint b381b2f4b5b0783fb82d8241fa650962e6108cacd7bdd88f526dfb56a08121a5.",
+      "observation_id": "obs_00242",
+      "observed_at": "2026-03-19T19:41:03Z",
+      "linked_through": "echallan-gov-pay-06.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-02-24T00:00:00Z",
+      "last_seen": "2026-04-30T10:26:52Z"
+    },
+    {
+      "id": "ind_0468",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "312e8f02516fda9c9649bd5dc9109692efe3f64fbb3dbd883dbdebf2e3ea5b54",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on echallan-gov-pay-10.example presented a certificate with fingerprint 312e8f02516fda9c9649bd5dc9109692efe3f64fbb3dbd883dbdebf2e3ea5b54.",
+      "observation_id": "obs_00351",
+      "observed_at": "2026-04-27T01:22:23Z",
+      "linked_through": "echallan-gov-pay-10.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-04-15T00:00:00Z",
+      "last_seen": "2026-05-13T02:36:54Z"
+    },
+    {
+      "id": "ind_0004",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "8c7ba6824a2b872d162a36c698d11c71",
+      "strength": "strong",
+      "confidence": 0.75,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by vahan-penalty-04.example hashes to 8c7ba6824a2b872d162a36c698d11c71.",
+      "observation_id": "obs_00138",
+      "observed_at": "2026-02-10T22:18:18Z",
+      "linked_through": "vahan-penalty-04.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-02-10T22:18:18Z"
+    },
+    {
+      "id": "ind_0210",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "ef28516c5f327860ffeb19c8a8c72565",
+      "strength": "strong",
+      "confidence": 0.75,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by vahan-penalty-08.example hashes to ef28516c5f327860ffeb19c8a8c72565.",
+      "observation_id": "obs_00266",
+      "observed_at": "2026-03-28T13:12:59Z",
+      "linked_through": "vahan-penalty-08.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-02-24T00:00:00Z",
+      "last_seen": "2026-03-28T13:12:59Z"
+    },
+    {
+      "id": "ind_0056",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "ac5c8d578c7c890fe8152219a138e34c",
+      "strength": "strong",
+      "confidence": 0.75,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by echallan-gov-pay-10.example hashes to ac5c8d578c7c890fe8152219a138e34c.",
+      "observation_id": "obs_00369",
+      "observed_at": "2026-05-02T06:02:01Z",
+      "linked_through": "echallan-gov-pay-10.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-04-15T00:00:00Z",
+      "last_seen": "2026-05-02T06:02:01Z"
+    }
+  ],
+  "supporting_infrastructure": [
+    {
+      "id": "ind_0446",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "192.0.2.10",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for vahan-penalty-04.example pointed to 192.0.2.10 when crawled.",
+      "observation_id": "obs_00087",
+      "observed_at": "2026-01-08T14:43:46Z",
+      "first_seen": "2026-01-05T00:00:00Z",
+      "last_seen": "2026-01-28T18:43:15Z",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0170",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "192.0.2.11",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for echallan-gov-pay-06.example pointed to 192.0.2.11 when crawled.",
+      "observation_id": "obs_00217",
+      "observed_at": "2026-03-11T05:29:48Z",
+      "first_seen": "2026-02-24T00:00:00Z",
+      "last_seen": "2026-04-07T23:59:01Z",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0424",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "192.0.2.12",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for parivahan-fine-09.example pointed to 192.0.2.12 when crawled.",
+      "observation_id": "obs_00327",
+      "observed_at": "2026-04-21T06:58:15Z",
+      "first_seen": "2026-04-15T00:00:00Z",
+      "last_seen": "2026-05-22T01:08:41Z",
+      "provider": "Veloxhost India"
+    }
+  ],
+  "cautions": [
+    {
+      "title": "Shared phishing kit",
+      "detail": "d8c24da61df6697b92cc42267e34b9994c42fff891994ecfe5405cd2cbf41038 is used by 4 websites, but only 2 belong to this operation. Blocking it would also hit 2 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Do not block hosting ip 198.51.100.201",
+      "detail": "198.51.100.201 is used by 37 websites, but only 1 belong to this operation. Blocking it would also hit 36 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Do not block hosting ip 198.51.100.200",
+      "detail": "198.51.100.200 is used by 38 websites, but only 1 belong to this operation. Blocking it would also hit 37 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Shared javascript library",
+      "detail": "55a4e84b71a1b79cd11547650be99a2aa9f7d030347ad90679598d7ec8492e6f is used by 41 websites, but only 2 belong to this operation. Blocking it would also hit 39 unrelated sites. It was not used as evidence."
+    }
+  ],
+  "limits": [
+    "This file maps infrastructure (websites, payment IDs, phone numbers, channels). It does not name, locate or profile any person.",
+    "Links come from technical fingerprints recorded in the dataset. Shared hosting, shared kits and common libraries are weak clues and were not used to link items.",
+    "'First seen' and 'last seen' are dates the item was observed, not necessarily when it was created or stopped. Confidence scores say how specific a shared fingerprint is; they are not proof of intent.",
+    "Banks, telecom operators and platforms should verify these items against their own records before acting.",
+    "1 page contained hidden instruction-like text. It was treated as data, ignored, and is not reproduced here."
+  ],
+  "handling_notes": {
+    "pages_with_instruction_like_text": 1,
+    "treatment": "Page text is untrusted data: never copied into this file, never acted on."
+  },
+  "crosscheck": {
+    "pivot_found": 32,
+    "clustering_found": 32,
+    "agree": true,
+    "only_in_pivot": [],
+    "only_in_clustering": []
+  },
+  "generated_from": {
+    "dataset": "data/world.json",
+    "data_snapshot": "2026-08-01T00:00:00Z",
+    "parameters": {
+      "min_confidence": 0.6,
+      "hub_limit": 8,
+      "min_domains": 3,
+      "wave_gap_days": 20
+    },
+    "seed": {
+      "id": "ind_0074",
+      "type": "phone",
+      "value": "+91-00000-10001"
+    },
+    "elapsed_ms": 3.2
+  }
+}

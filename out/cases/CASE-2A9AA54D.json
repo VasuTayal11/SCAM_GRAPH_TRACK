@@ -1,0 +1,963 @@
+{
+  "schema_version": "1.0",
+  "case_id": "CASE-2A9AA54D",
+  "status": "operation_found",
+  "verdict": "Likely coordinated operation (infrastructure link)",
+  "headline": "Earn Daily Income With Simple Tasks: 14 websites, 3 payment IDs, 3 phone numbers",
+  "summary": {
+    "plain_language": "This case file describes one connected operation: 14 websites, 3 UPI payment IDs, 3 phone numbers and 3 Telegram channels, tied together by shared tracking codes, certificates, payment IDs and phone numbers. The pages present themselves as “Earn Daily Income With Simple Tasks”. The sites appeared in 3 waves between 25 Feb 2026 and 01 Aug 2026, about every 48 days. Each wave replaced the last but re-used some of the same payment IDs, phone numbers or tracking codes, which is how the waves can be linked. 6 of the 14 sites were still being seen in the 30 days before the latest data (01 Aug 2026). Confidence that these items belong together: High. This is a finding about websites, payment IDs and phone numbers only; it does not identify any person.",
+    "at_a_glance": {
+      "websites": 14,
+      "websites_recently_active": 6,
+      "upi_ids": 3,
+      "phone_numbers": 3,
+      "telegram_channels": 3,
+      "tracking_ids": 3,
+      "certificates": 3,
+      "favicons": 3,
+      "supporting_ips": 3,
+      "waves": 3,
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-08-01T00:00:00Z",
+      "days_between_waves": 48
+    },
+    "confidence": {
+      "level": "High",
+      "weakest_link": 0.75,
+      "share_at_or_above_0.80": 0.935,
+      "independent_evidence_kinds": 6,
+      "explanation": "6 different kinds of shared evidence connect these items; 94% of the links score 0.80 or higher and the weakest scores 0.75. This is confidence that the items belong together, not proof of intent."
+    }
+  },
+  "confidence_meaning": "Per-item confidence = strength of the weakest link on the chain from the starting point to that item (1.00 strongest). 'how_linked' describes the last link.",
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Stop the money",
+      "who": [
+        {
+          "role": "Payment service banks (UPI)",
+          "targets": [
+            {
+              "entity": "MockBank Ltd",
+              "count": 1,
+              "items": [
+                "task.deposit01@mockbank.example"
+              ]
+            },
+            {
+              "entity": "FakePSP Payments",
+              "count": 1,
+              "items": [
+                "task.deposit02@fakepsp.example"
+              ]
+            },
+            {
+              "entity": "TestUPI Bank",
+              "count": 1,
+              "items": [
+                "task.deposit03@testupi.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 25 Feb 2026 to 01 Aug 2026.",
+      "why": "Every one of these IDs was seen collecting payments on a site of this operation.",
+      "indicator_ids": [
+        "ind_0384",
+        "ind_0261",
+        "ind_0048"
+      ]
+    },
+    {
+      "priority": 2,
+      "title": "Take the sites down, then watch for copies",
+      "who": [
+        {
+          "role": "Domain registrars",
+          "targets": [
+            {
+              "entity": "Bytegate Domains",
+              "count": 2,
+              "items": [
+                "like-rate-earn-11.example",
+                "task-earn-daily-13.example"
+              ]
+            },
+            {
+              "entity": "NameHarbor Registrar",
+              "count": 2,
+              "items": [
+                "task-earn-daily-09.example",
+                "work-from-phone-pay-12.example"
+              ]
+            },
+            {
+              "entity": "QuickReg Services",
+              "count": 1,
+              "items": [
+                "prepaid-task-job-10.example"
+              ]
+            },
+            {
+              "entity": "IndiaReg Mock Ltd",
+              "count": 1,
+              "items": [
+                "prepaid-task-job-14.example"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Hosting providers",
+          "targets": [
+            {
+              "entity": "Mistral Datacentre",
+              "count": 5,
+              "items": [
+                "like-rate-earn-11.example",
+                "prepaid-task-job-10.example",
+                "task-earn-daily-09.example",
+                "task-earn-daily-13.example",
+                "work-from-phone-pay-12.example"
+              ]
+            },
+            {
+              "entity": "BluePeak Servers",
+              "count": 1,
+              "items": [
+                "prepaid-task-job-14.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Request suspension of the 6 sites still seen recently and keep registration and hosting logs for all 14 sites. New sites appeared about every 48 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs.",
+      "why": "These are the pages victims are sent to. Do not block hosting IPs: see Cautions.",
+      "indicator_ids": [
+        "ind_0118",
+        "ind_0420",
+        "ind_0475",
+        "ind_0211",
+        "ind_0131",
+        "ind_0483"
+      ]
+    },
+    {
+      "priority": 3,
+      "title": "Cut the contact lines",
+      "who": [
+        {
+          "role": "Telecom operators (by circle)",
+          "targets": [
+            {
+              "entity": "UP West circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10010"
+              ]
+            },
+            {
+              "entity": "Mumbai circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10011"
+              ]
+            },
+            {
+              "entity": "West Bengal circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10012"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Telegram",
+          "targets": [
+            {
+              "entity": "Channel review team",
+              "count": 3,
+              "items": [
+                "@daily_task_earn_01",
+                "@daily_task_earn_02",
+                "@daily_task_earn_03"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels.",
+      "why": "Victims are told to call, message or join these; they connect the waves to each other.",
+      "indicator_ids": [
+        "ind_0234",
+        "ind_0226",
+        "ind_0023",
+        "ind_0236",
+        "ind_0153",
+        "ind_0292"
+      ]
+    }
+  ],
+  "who_acts_on_what": [
+    {
+      "role": "Payment service banks",
+      "acts_on": "3 UPI IDs",
+      "request": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 25 Feb 2026 to 01 Aug 2026."
+    },
+    {
+      "role": "Domain registrars and hosting providers",
+      "acts_on": "6 sites",
+      "request": "Request suspension of the 6 sites still seen recently and keep registration and hosting logs for all 14 sites. New sites appeared about every 48 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs."
+    },
+    {
+      "role": "Telecom operators and Telegram",
+      "acts_on": "3 numbers, 3 channels",
+      "request": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels."
+    },
+    {
+      "role": "Investigating officer / cyber-crime cell",
+      "acts_on": "the whole case",
+      "request": "Register one linked case. A complaint that mentions any item in this file belongs to this operation. Use this file as the evidence index and send the JSON to the teams above."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-03-02",
+      "kind": "wave",
+      "event": "Wave 1 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example like-rate-earn-03.example).",
+      "refs": [
+        "ind_0071",
+        "ind_0164",
+        "ind_0054"
+      ]
+    },
+    {
+      "date": "2026-04-17",
+      "kind": "wave",
+      "event": "Wave 2 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example work-from-phone-pay-08.example).",
+      "refs": [
+        "ind_0311",
+        "ind_0250",
+        "ind_0020"
+      ]
+    },
+    {
+      "date": "2026-05-02",
+      "kind": "reuse",
+      "event": "A wave-2 site (work-from-phone-pay-08.example) re-uses the telegram channel @daily_task_earn_01 first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0311",
+        "ind_0236"
+      ],
+      "observation_id": "obs_00371"
+    },
+    {
+      "date": "2026-05-12",
+      "kind": "reuse",
+      "event": "A wave-2 site (task-earn-daily-05.example) re-uses the upi payment id task.deposit01@mockb....example first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0020",
+        "ind_0384"
+      ],
+      "observation_id": "obs_00399"
+    },
+    {
+      "date": "2026-06-07",
+      "kind": "wave",
+      "event": "Wave 3 begins: 6 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example work-from-phone-pay-12.example).",
+      "refs": [
+        "ind_0483",
+        "ind_0211",
+        "ind_0420"
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "kind": "reuse",
+      "event": "A wave-3 site (prepaid-task-job-10.example) re-uses the favicon c90cc8f8355ad777e069...ae2bc8d4 first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0420",
+        "ind_0040"
+      ],
+      "observation_id": "obs_00530"
+    },
+    {
+      "date": "2026-07-18",
+      "kind": "reuse",
+      "event": "A wave-3 site (like-rate-earn-11.example) re-uses the analytics tracking id UA-9100402-1 first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0118",
+        "ind_0028"
+      ],
+      "observation_id": "obs_00550"
+    },
+    {
+      "date": "2026-08-01",
+      "kind": "latest",
+      "event": "Most recent sighting of any item in this operation.",
+      "refs": []
+    },
+    {
+      "date": "2026-08-01",
+      "kind": "snapshot",
+      "event": "Data snapshot: 6 sites seen within the previous 30 days.",
+      "refs": []
+    }
+  ],
+  "indicators": [
+    {
+      "id": "ind_0071",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "like-rate-earn-03.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on like-rate-earn-03.example asks visitors to pay to UPI ID task.deposit01@mockbank.example.",
+      "observation_id": "obs_00267",
+      "observed_at": "2026-03-29T06:16:03Z",
+      "linked_through": "task.deposit01@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-03-02T01:57:22Z",
+      "last_seen": "2026-04-02T01:57:22Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "Bytegate Domains",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0164",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "task-earn-daily-01.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on task-earn-daily-01.example asks visitors to pay to UPI ID task.deposit01@mockbank.example.",
+      "observation_id": "obs_00294",
+      "observed_at": "2026-04-07T06:51:13Z",
+      "linked_through": "task.deposit01@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-03-04T17:45:27Z",
+      "last_seen": "2026-04-15T17:45:27Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0054",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "prepaid-task-job-02.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "2 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of prepaid-task-job-02.example contains analytics tag UA-9100401-1.",
+      "observation_id": "obs_00218",
+      "observed_at": "2026-03-11T06:22:28Z",
+      "linked_through": "UA-9100401-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-03-05T01:53:23Z",
+      "last_seen": "2026-04-17T01:53:23Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "Bytegate Domains",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0281",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "work-from-phone-pay-04.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of work-from-phone-pay-04.example lists helpline number +91-00000-10010.",
+      "observation_id": "obs_00211",
+      "observed_at": "2026-03-08T04:02:40Z",
+      "linked_through": "+91-00000-10010",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-03-06T23:09:59Z",
+      "last_seen": "2026-04-07T23:09:59Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "Bytegate Domains",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0311",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "work-from-phone-pay-08.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of work-from-phone-pay-08.example lists helpline number +91-00000-10011.",
+      "observation_id": "obs_00390",
+      "observed_at": "2026-05-08T10:29:49Z",
+      "linked_through": "+91-00000-10011",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-04-17T08:11:37Z",
+      "last_seen": "2026-05-20T08:11:37Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "NameHarbor Registrar",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0250",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "like-rate-earn-07.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on like-rate-earn-07.example asks visitors to pay to UPI ID task.deposit02@fakepsp.example.",
+      "observation_id": "obs_00382",
+      "observed_at": "2026-05-06T04:38:20Z",
+      "linked_through": "task.deposit02@fakepsp.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-04-20T02:49:17Z",
+      "last_seen": "2026-05-26T02:49:17Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0020",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "task-earn-daily-05.example",
+      "strength": "starting point",
+      "confidence": 1.0,
+      "how_linked": "Starting point you provided.",
+      "evidence": "Seed of the investigation.",
+      "first_seen": "2026-04-20T05:50:44Z",
+      "last_seen": "2026-05-18T05:50:44Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0146",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "prepaid-task-job-06.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of prepaid-task-job-06.example contains analytics tag UA-9100402-1.",
+      "observation_id": "obs_00363",
+      "observed_at": "2026-04-30T18:53:35Z",
+      "linked_through": "UA-9100402-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-04-21T09:52:50Z",
+      "last_seen": "2026-05-23T09:52:50Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "Bytegate Domains",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0483",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "work-from-phone-pay-12.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of work-from-phone-pay-12.example lists helpline number +91-00000-10012.",
+      "observation_id": "obs_00500",
+      "observed_at": "2026-06-18T00:29:09Z",
+      "linked_through": "+91-00000-10012",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-06-07T19:36:19Z",
+      "last_seen": "2026-07-14T19:36:19Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0211",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "task-earn-daily-09.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "4 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on task-earn-daily-09.example asks visitors to pay to UPI ID task.deposit03@testupi.example.",
+      "observation_id": "obs_00548",
+      "observed_at": "2026-07-17T14:30:49Z",
+      "linked_through": "task.deposit03@testupi.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-06-14T06:16:02Z",
+      "last_seen": "2026-07-22T06:16:02Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0420",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "prepaid-task-job-10.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "4 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of prepaid-task-job-10.example contains analytics tag UA-9100403-1.",
+      "observation_id": "obs_00510",
+      "observed_at": "2026-06-21T07:35:23Z",
+      "linked_through": "UA-9100403-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-06-15T06:23:27Z",
+      "last_seen": "2026-07-12T06:23:27Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "QuickReg Services",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0118",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "like-rate-earn-11.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of like-rate-earn-11.example contains analytics tag UA-9100402-1.",
+      "observation_id": "obs_00550",
+      "observed_at": "2026-07-18T10:28:22Z",
+      "linked_through": "UA-9100402-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-06-15T13:20:25Z",
+      "last_seen": "2026-07-19T13:20:25Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "Bytegate Domains",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0131",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "task-earn-daily-13.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "4 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on task-earn-daily-13.example asks visitors to pay to UPI ID task.deposit03@testupi.example.",
+      "observation_id": "obs_00516",
+      "observed_at": "2026-06-24T07:50:41Z",
+      "linked_through": "task.deposit03@testupi.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-06-22T12:42:50Z",
+      "last_seen": "2026-08-01T00:00:00Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "Bytegate Domains",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0475",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "prepaid-task-job-14.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "4 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on prepaid-task-job-14.example asks visitors to pay to UPI ID task.deposit03@testupi.example.",
+      "observation_id": "obs_00540",
+      "observed_at": "2026-07-07T16:42:51Z",
+      "linked_through": "task.deposit03@testupi.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-06-23T03:48:40Z",
+      "last_seen": "2026-07-21T03:48:40Z",
+      "page_title": "Earn Daily Income With Simple Tasks",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0384",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "task.deposit01@mockbank.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on task-earn-daily-05.example asks visitors to pay to UPI ID task.deposit01@mockbank.example.",
+      "observation_id": "obs_00399",
+      "observed_at": "2026-05-12T14:08:15Z",
+      "linked_through": "task-earn-daily-05.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-05-12T14:08:15Z",
+      "psp_bank": "MockBank Ltd"
+    },
+    {
+      "id": "ind_0261",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "task.deposit02@fakepsp.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on task-earn-daily-05.example asks visitors to pay to UPI ID task.deposit02@fakepsp.example.",
+      "observation_id": "obs_00364",
+      "observed_at": "2026-05-01T00:59:58Z",
+      "linked_through": "task-earn-daily-05.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-04-16T00:00:00Z",
+      "last_seen": "2026-05-06T04:38:20Z",
+      "psp_bank": "FakePSP Payments"
+    },
+    {
+      "id": "ind_0048",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "task.deposit03@testupi.example",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "4 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on like-rate-earn-11.example asks visitors to pay to UPI ID task.deposit03@testupi.example.",
+      "observation_id": "obs_00549",
+      "observed_at": "2026-07-17T20:02:21Z",
+      "linked_through": "like-rate-earn-11.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-06-05T00:00:00Z",
+      "last_seen": "2026-07-17T20:02:21Z",
+      "psp_bank": "TestUPI Bank"
+    },
+    {
+      "id": "ind_0234",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10010",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of task-earn-daily-01.example lists helpline number +91-00000-10010.",
+      "observation_id": "obs_00219",
+      "observed_at": "2026-03-11T23:25:05Z",
+      "linked_through": "task-earn-daily-01.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-03-11T23:25:05Z",
+      "telecom_circle": "UP West"
+    },
+    {
+      "id": "ind_0226",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10011",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of task-earn-daily-05.example lists helpline number +91-00000-10011.",
+      "observation_id": "obs_00358",
+      "observed_at": "2026-04-29T22:21:53Z",
+      "linked_through": "task-earn-daily-05.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-04-16T00:00:00Z",
+      "last_seen": "2026-05-08T10:29:49Z",
+      "telecom_circle": "Mumbai"
+    },
+    {
+      "id": "ind_0023",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10012",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of task-earn-daily-09.example lists helpline number +91-00000-10012.",
+      "observation_id": "obs_00551",
+      "observed_at": "2026-07-19T04:27:50Z",
+      "linked_through": "task-earn-daily-09.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-06-05T00:00:00Z",
+      "last_seen": "2026-07-19T04:27:50Z",
+      "telecom_circle": "West Bengal"
+    },
+    {
+      "id": "ind_0236",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@daily_task_earn_01",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "3 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on like-rate-earn-03.example links to Telegram channel @daily_task_earn_01.",
+      "observation_id": "obs_00249",
+      "observed_at": "2026-03-21T19:25:12Z",
+      "linked_through": "like-rate-earn-03.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-05-02T13:39:15Z"
+    },
+    {
+      "id": "ind_0153",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@daily_task_earn_02",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on like-rate-earn-07.example links to Telegram channel @daily_task_earn_02.",
+      "observation_id": "obs_00328",
+      "observed_at": "2026-04-21T10:58:42Z",
+      "linked_through": "like-rate-earn-07.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-04-16T00:00:00Z",
+      "last_seen": "2026-05-04T02:56:53Z"
+    },
+    {
+      "id": "ind_0292",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@daily_task_earn_03",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on like-rate-earn-11.example links to Telegram channel @daily_task_earn_03.",
+      "observation_id": "obs_00535",
+      "observed_at": "2026-07-03T23:04:35Z",
+      "linked_through": "like-rate-earn-11.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-06-05T00:00:00Z",
+      "last_seen": "2026-07-03T23:04:35Z"
+    },
+    {
+      "id": "ind_0088",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100401-1",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of task-earn-daily-01.example contains analytics tag UA-9100401-1.",
+      "observation_id": "obs_00213",
+      "observed_at": "2026-03-08T09:25:22Z",
+      "linked_through": "task-earn-daily-01.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-03-11T06:22:28Z"
+    },
+    {
+      "id": "ind_0028",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100402-1",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of task-earn-daily-05.example contains analytics tag UA-9100402-1.",
+      "observation_id": "obs_00403",
+      "observed_at": "2026-05-13T02:14:21Z",
+      "linked_through": "task-earn-daily-05.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-04-16T00:00:00Z",
+      "last_seen": "2026-07-18T10:28:22Z"
+    },
+    {
+      "id": "ind_0467",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100403-1",
+      "strength": "strong",
+      "confidence": 0.99,
+      "how_linked": "4 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of task-earn-daily-13.example contains analytics tag UA-9100403-1.",
+      "observation_id": "obs_00547",
+      "observed_at": "2026-07-16T13:48:48Z",
+      "linked_through": "task-earn-daily-13.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-06-05T00:00:00Z",
+      "last_seen": "2026-07-16T13:48:48Z"
+    },
+    {
+      "id": "ind_0241",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "6177d6febb85213628db2f65c758b2af7fa0e4778b23d96d4b93264284361a6e",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on like-rate-earn-03.example presented a certificate with fingerprint 6177d6febb85213628db2f65c758b2af7fa0e4778b23d96d4b93264284361a6e.",
+      "observation_id": "obs_00239",
+      "observed_at": "2026-03-19T06:01:17Z",
+      "linked_through": "like-rate-earn-03.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-03-19T06:01:17Z"
+    },
+    {
+      "id": "ind_0149",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "ef3970674847edf4386e13b604b330c9e57c83074db90e170b4fa1d7d16e95d9",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on prepaid-task-job-06.example presented a certificate with fingerprint ef3970674847edf4386e13b604b330c9e57c83074db90e170b4fa1d7d16e95d9.",
+      "observation_id": "obs_00393",
+      "observed_at": "2026-05-10T18:07:37Z",
+      "linked_through": "prepaid-task-job-06.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-04-16T00:00:00Z",
+      "last_seen": "2026-05-16T03:33:28Z"
+    },
+    {
+      "id": "ind_0451",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "9f9f692eb21fe84fc8c1fdabb2b2b17b6a8b821f6ec8dcdced7766f051a8b234",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on like-rate-earn-11.example presented a certificate with fingerprint 9f9f692eb21fe84fc8c1fdabb2b2b17b6a8b821f6ec8dcdced7766f051a8b234.",
+      "observation_id": "obs_00538",
+      "observed_at": "2026-07-05T23:11:44Z",
+      "linked_through": "like-rate-earn-11.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-06-05T00:00:00Z",
+      "last_seen": "2026-07-05T23:11:44Z"
+    },
+    {
+      "id": "ind_0382",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "b147f22bce1f9f5b87727a498be7dd75",
+      "strength": "strong",
+      "confidence": 0.75,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by prepaid-task-job-02.example hashes to b147f22bce1f9f5b87727a498be7dd75.",
+      "observation_id": "obs_00243",
+      "observed_at": "2026-03-20T01:02:12Z",
+      "linked_through": "prepaid-task-job-02.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-03-26T23:31:27Z"
+    },
+    {
+      "id": "ind_0040",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "c90cc8f8355ad777e06998b5ae2bc8d4",
+      "strength": "strong",
+      "confidence": 0.8,
+      "how_linked": "3 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by prepaid-task-job-06.example hashes to c90cc8f8355ad777e06998b5ae2bc8d4.",
+      "observation_id": "obs_00387",
+      "observed_at": "2026-05-07T08:20:00Z",
+      "linked_through": "prepaid-task-job-06.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-04-16T00:00:00Z",
+      "last_seen": "2026-06-30T06:44:00Z"
+    },
+    {
+      "id": "ind_0091",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "e23b4fca817e5253a66428344fa982e6",
+      "strength": "strong",
+      "confidence": 0.75,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by prepaid-task-job-10.example hashes to e23b4fca817e5253a66428344fa982e6.",
+      "observation_id": "obs_00544",
+      "observed_at": "2026-07-09T21:13:52Z",
+      "linked_through": "prepaid-task-job-10.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-06-05T00:00:00Z",
+      "last_seen": "2026-07-09T21:13:52Z"
+    }
+  ],
+  "supporting_infrastructure": [
+    {
+      "id": "ind_0043",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "198.51.100.30",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for like-rate-earn-03.example pointed to 198.51.100.30 when crawled.",
+      "observation_id": "obs_00205",
+      "observed_at": "2026-03-07T01:43:09Z",
+      "first_seen": "2026-02-25T00:00:00Z",
+      "last_seen": "2026-03-25T22:37:39Z",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0482",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "198.51.100.31",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for task-earn-daily-05.example pointed to 198.51.100.31 when crawled.",
+      "observation_id": "obs_00333",
+      "observed_at": "2026-04-22T02:57:46Z",
+      "first_seen": "2026-04-16T00:00:00Z",
+      "last_seen": "2026-05-23T02:31:02Z",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0471",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "198.51.100.32",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for work-from-phone-pay-12.example pointed to 198.51.100.32 when crawled.",
+      "observation_id": "obs_00512",
+      "observed_at": "2026-06-22T13:38:42Z",
+      "first_seen": "2026-06-05T00:00:00Z",
+      "last_seen": "2026-07-09T12:01:05Z",
+      "provider": "Mistral Datacentre"
+    }
+  ],
+  "cautions": [
+    {
+      "title": "Do not block hosting ip 203.0.113.210",
+      "detail": "203.0.113.210 is used by 7 websites, but only 1 belong to this operation. Blocking it would also hit 6 unrelated sites. It was not used as evidence. Hosting appears to have changed hands: observations resume after a 295-day gap (2025-08-02 -> 2026-05-25), so older tenants are unrelated."
+    },
+    {
+      "title": "Do not block hosting ip 198.51.100.200",
+      "detail": "198.51.100.200 is used by 38 websites, but only 1 belong to this operation. Blocking it would also hit 37 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Shared javascript library",
+      "detail": "55a4e84b71a1b79cd11547650be99a2aa9f7d030347ad90679598d7ec8492e6f is used by 41 websites, but only 2 belong to this operation. Blocking it would also hit 39 unrelated sites. It was not used as evidence."
+    }
+  ],
+  "limits": [
+    "This file maps infrastructure (websites, payment IDs, phone numbers, channels). It does not name, locate or profile any person.",
+    "Links come from technical fingerprints recorded in the dataset. Shared hosting, shared kits and common libraries are weak clues and were not used to link items.",
+    "'First seen' and 'last seen' are dates the item was observed, not necessarily when it was created or stopped. Confidence scores say how specific a shared fingerprint is; they are not proof of intent.",
+    "Banks, telecom operators and platforms should verify these items against their own records before acting.",
+    "1 page contained hidden instruction-like text. It was treated as data, ignored, and is not reproduced here."
+  ],
+  "handling_notes": {
+    "pages_with_instruction_like_text": 1,
+    "treatment": "Page text is untrusted data: never copied into this file, never acted on."
+  },
+  "crosscheck": {
+    "pivot_found": 32,
+    "clustering_found": 32,
+    "agree": true,
+    "only_in_pivot": [],
+    "only_in_clustering": []
+  },
+  "generated_from": {
+    "dataset": "data/world.json",
+    "data_snapshot": "2026-08-01T00:00:00Z",
+    "parameters": {
+      "min_confidence": 0.6,
+      "hub_limit": 8,
+      "min_domains": 3,
+      "wave_gap_days": 20
+    },
+    "seed": {
+      "id": "ind_0020",
+      "type": "domain",
+      "value": "task-earn-daily-05.example"
+    },
+    "elapsed_ms": 1.5
+  }
+}

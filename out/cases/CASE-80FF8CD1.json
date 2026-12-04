@@ -1,0 +1,919 @@
+{
+  "schema_version": "1.0",
+  "case_id": "CASE-80FF8CD1",
+  "status": "operation_found",
+  "verdict": "Likely coordinated operation (infrastructure link)",
+  "headline": "Customs Clearance - Parcel On Hold: 13 websites, 3 payment IDs, 3 phone numbers",
+  "summary": {
+    "plain_language": "This case file describes one connected operation: 13 websites, 3 UPI payment IDs, 3 phone numbers and 3 Telegram channels, tied together by shared tracking codes, certificates, payment IDs and phone numbers. The pages present themselves as “Customs Clearance - Parcel On Hold”. The sites appeared in 3 waves between 10 Feb 2026 and 10 Jul 2026, about every 50 days. Each wave replaced the last but re-used some of the same payment IDs, phone numbers or tracking codes, which is how the waves can be linked. 2 of the 13 sites were still being seen in the 30 days before the latest data (01 Aug 2026). Confidence that these items belong together: High. This is a finding about websites, payment IDs and phone numbers only; it does not identify any person.",
+    "at_a_glance": {
+      "websites": 13,
+      "websites_recently_active": 2,
+      "upi_ids": 3,
+      "phone_numbers": 3,
+      "telegram_channels": 3,
+      "tracking_ids": 3,
+      "certificates": 3,
+      "favicons": 3,
+      "supporting_ips": 3,
+      "waves": 3,
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-07-10T18:24:14Z",
+      "days_between_waves": 50
+    },
+    "confidence": {
+      "level": "High",
+      "weakest_link": 0.75,
+      "share_at_or_above_0.80": 0.933,
+      "independent_evidence_kinds": 6,
+      "explanation": "6 different kinds of shared evidence connect these items; 93% of the links score 0.80 or higher and the weakest scores 0.75. This is confidence that the items belong together, not proof of intent."
+    }
+  },
+  "confidence_meaning": "Per-item confidence = strength of the weakest link on the chain from the starting point to that item (1.00 strongest). 'how_linked' describes the last link.",
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Stop the money",
+      "who": [
+        {
+          "role": "Payment service banks (UPI)",
+          "targets": [
+            {
+              "entity": "TestUPI Bank",
+              "count": 1,
+              "items": [
+                "parcel.duty01@testupi.example"
+              ]
+            },
+            {
+              "entity": "MockBank Ltd",
+              "count": 1,
+              "items": [
+                "parcel.duty02@mockbank.example"
+              ]
+            },
+            {
+              "entity": "FakePSP Payments",
+              "count": 1,
+              "items": [
+                "parcel.duty03@fakepsp.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 10 Feb 2026 to 10 Jul 2026.",
+      "why": "Every one of these IDs was seen collecting payments on a site of this operation.",
+      "indicator_ids": [
+        "ind_0298",
+        "ind_0319",
+        "ind_0345"
+      ]
+    },
+    {
+      "priority": 2,
+      "title": "Take the sites down, then watch for copies",
+      "who": [
+        {
+          "role": "Domain registrars",
+          "targets": [
+            {
+              "entity": "QuickReg Services",
+              "count": 1,
+              "items": [
+                "india-customs-hold-09.example"
+              ]
+            },
+            {
+              "entity": "NameHarbor Registrar",
+              "count": 1,
+              "items": [
+                "india-customs-hold-13.example"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Hosting providers",
+          "targets": [
+            {
+              "entity": "Cloudnest Hosting",
+              "count": 1,
+              "items": [
+                "india-customs-hold-09.example"
+              ]
+            },
+            {
+              "entity": "Mistral Datacentre",
+              "count": 1,
+              "items": [
+                "india-customs-hold-13.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Request suspension of the 2 sites still seen recently and keep registration and hosting logs for all 13 sites. New sites appeared about every 50 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs.",
+      "why": "These are the pages victims are sent to. Do not block hosting IPs: see Cautions.",
+      "indicator_ids": [
+        "ind_0440",
+        "ind_0322"
+      ]
+    },
+    {
+      "priority": 3,
+      "title": "Cut the contact lines",
+      "who": [
+        {
+          "role": "Telecom operators (by circle)",
+          "targets": [
+            {
+              "entity": "Delhi circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10007"
+              ]
+            },
+            {
+              "entity": "Gujarat circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10008"
+              ]
+            },
+            {
+              "entity": "Tamil Nadu circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10009"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Telegram",
+          "targets": [
+            {
+              "entity": "Channel review team",
+              "count": 3,
+              "items": [
+                "@parcel_release_desk_01",
+                "@parcel_release_desk_02",
+                "@parcel_release_desk_03"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels.",
+      "why": "Victims are told to call, message or join these; they connect the waves to each other.",
+      "indicator_ids": [
+        "ind_0258",
+        "ind_0203",
+        "ind_0391",
+        "ind_0198",
+        "ind_0086",
+        "ind_0251"
+      ]
+    }
+  ],
+  "who_acts_on_what": [
+    {
+      "role": "Payment service banks",
+      "acts_on": "3 UPI IDs",
+      "request": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 10 Feb 2026 to 10 Jul 2026."
+    },
+    {
+      "role": "Domain registrars and hosting providers",
+      "acts_on": "2 sites",
+      "request": "Request suspension of the 2 sites still seen recently and keep registration and hosting logs for all 13 sites. New sites appeared about every 50 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs."
+    },
+    {
+      "role": "Telecom operators and Telegram",
+      "acts_on": "3 numbers, 3 channels",
+      "request": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels."
+    },
+    {
+      "role": "Investigating officer / cyber-crime cell",
+      "acts_on": "the whole case",
+      "request": "Register one linked case. A complaint that mentions any item in this file belongs to this operation. Use this file as the evidence index and send the JSON to the teams above."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-02-10",
+      "kind": "wave",
+      "event": "Wave 1 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example intl-parcel-release-04.example).",
+      "refs": [
+        "ind_0480",
+        "ind_0159",
+        "ind_0073"
+      ]
+    },
+    {
+      "date": "2026-04-02",
+      "kind": "wave",
+      "event": "Wave 2 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example india-customs-hold-05.example).",
+      "refs": [
+        "ind_0034",
+        "ind_0175",
+        "ind_0144"
+      ]
+    },
+    {
+      "date": "2026-04-04",
+      "kind": "reuse",
+      "event": "A wave-2 site (courier-clearance-07.example) re-uses the favicon e1713e25886f300b7cd1...ac21b6da first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0175",
+        "ind_0390"
+      ],
+      "observation_id": "obs_00286"
+    },
+    {
+      "date": "2026-04-25",
+      "kind": "reuse",
+      "event": "A wave-2 site (parcel-duty-pay-06.example) re-uses the analytics tracking id UA-9100301-1 first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0333",
+        "ind_0167"
+      ],
+      "observation_id": "obs_00343"
+    },
+    {
+      "date": "2026-05-23",
+      "kind": "wave",
+      "event": "Wave 3 begins: 5 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example courier-clearance-11.example).",
+      "refs": [
+        "ind_0371",
+        "ind_0440",
+        "ind_0006"
+      ]
+    },
+    {
+      "date": "2026-05-25",
+      "kind": "reuse",
+      "event": "A wave-3 site (india-customs-hold-09.example) re-uses the upi payment id parcel.duty02@mockba....example first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0440",
+        "ind_0319"
+      ],
+      "observation_id": "obs_00439"
+    },
+    {
+      "date": "2026-06-13",
+      "kind": "reuse",
+      "event": "A wave-3 site (intl-parcel-release-12.example) re-uses the phone number +91-00000-10008 first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0006",
+        "ind_0203"
+      ],
+      "observation_id": "obs_00491"
+    },
+    {
+      "date": "2026-07-10",
+      "kind": "latest",
+      "event": "Most recent sighting of any item in this operation.",
+      "refs": []
+    },
+    {
+      "date": "2026-08-01",
+      "kind": "snapshot",
+      "event": "Data snapshot: 2 sites seen within the previous 30 days.",
+      "refs": []
+    }
+  ],
+  "indicators": [
+    {
+      "id": "ind_0480",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "intl-parcel-release-04.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of intl-parcel-release-04.example lists helpline number +91-00000-10007.",
+      "observation_id": "obs_00199",
+      "observed_at": "2026-03-05T22:17:29Z",
+      "linked_through": "+91-00000-10007",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-02-10T18:47:34Z",
+      "last_seen": "2026-03-08T18:47:34Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "QuickReg Services",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0159",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "parcel-duty-pay-02.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parcel-duty-pay-02.example contains analytics tag UA-9100301-1.",
+      "observation_id": "obs_00192",
+      "observed_at": "2026-03-04T11:49:30Z",
+      "linked_through": "UA-9100301-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-02-13T12:57:03Z",
+      "last_seen": "2026-03-15T12:57:03Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0073",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "courier-clearance-03.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on courier-clearance-03.example asks visitors to pay to UPI ID parcel.duty01@testupi.example.",
+      "observation_id": "obs_00182",
+      "observed_at": "2026-02-28T23:26:08Z",
+      "linked_through": "parcel.duty01@testupi.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-02-14T13:44:46Z",
+      "last_seen": "2026-03-28T13:44:46Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0449",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "india-customs-hold-01.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of india-customs-hold-01.example contains analytics tag UA-9100301-1.",
+      "observation_id": "obs_00220",
+      "observed_at": "2026-03-12T11:23:24Z",
+      "linked_through": "UA-9100301-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-02-20T17:53:00Z",
+      "last_seen": "2026-03-19T17:53:00Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "Bytegate Domains",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0034",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "india-customs-hold-05.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of india-customs-hold-05.example lists helpline number +91-00000-10008.",
+      "observation_id": "obs_00281",
+      "observed_at": "2026-04-04T03:22:46Z",
+      "linked_through": "+91-00000-10008",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-04-02T05:04:38Z",
+      "last_seen": "2026-04-29T05:04:38Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "Bytegate Domains",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0175",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "courier-clearance-07.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on courier-clearance-07.example asks visitors to pay to UPI ID parcel.duty02@mockbank.example.",
+      "observation_id": "obs_00395",
+      "observed_at": "2026-05-10T20:24:16Z",
+      "linked_through": "parcel.duty02@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-04-04T08:25:08Z",
+      "last_seen": "2026-05-19T08:25:08Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "QuickReg Services",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0144",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "intl-parcel-release-08.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of intl-parcel-release-08.example lists helpline number +91-00000-10008.",
+      "observation_id": "obs_00316",
+      "observed_at": "2026-04-15T05:55:29Z",
+      "linked_through": "+91-00000-10008",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-04-08T19:36:06Z",
+      "last_seen": "2026-05-05T19:36:06Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "Bytegate Domains",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0333",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "parcel-duty-pay-06.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parcel-duty-pay-06.example contains analytics tag UA-9100302-1.",
+      "observation_id": "obs_00322",
+      "observed_at": "2026-04-20T00:25:27Z",
+      "linked_through": "UA-9100302-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-04-10T02:26:42Z",
+      "last_seen": "2026-05-23T02:26:42Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "QuickReg Services",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0371",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "courier-clearance-11.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on courier-clearance-11.example asks visitors to pay to UPI ID parcel.duty03@fakepsp.example.",
+      "observation_id": "obs_00473",
+      "observed_at": "2026-06-05T03:52:26Z",
+      "linked_through": "parcel.duty03@fakepsp.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-05-23T08:18:38Z",
+      "last_seen": "2026-06-23T08:18:38Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "QuickReg Services",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0440",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "india-customs-hold-09.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of india-customs-hold-09.example lists helpline number +91-00000-10009.",
+      "observation_id": "obs_00507",
+      "observed_at": "2026-06-19T21:44:31Z",
+      "linked_through": "+91-00000-10009",
+      "link_kind": "phone listed by",
+      "first_seen": "2026-05-25T05:28:53Z",
+      "last_seen": "2026-07-06T05:28:53Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "QuickReg Services",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0006",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "intl-parcel-release-12.example",
+      "strength": "starting point",
+      "confidence": 1.0,
+      "how_linked": "Starting point you provided.",
+      "evidence": "Seed of the investigation.",
+      "first_seen": "2026-05-28T08:57:58Z",
+      "last_seen": "2026-06-23T08:57:58Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0066",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "parcel-duty-pay-10.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parcel-duty-pay-10.example contains analytics tag UA-9100303-1.",
+      "observation_id": "obs_00475",
+      "observed_at": "2026-06-06T07:49:01Z",
+      "linked_through": "UA-9100303-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-05-31T17:19:59Z",
+      "last_seen": "2026-06-28T17:19:59Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "Bytegate Domains",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0322",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "india-customs-hold-13.example",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on india-customs-hold-13.example asks visitors to pay to UPI ID parcel.duty03@fakepsp.example.",
+      "observation_id": "obs_00542",
+      "observed_at": "2026-07-08T22:02:53Z",
+      "linked_through": "parcel.duty03@fakepsp.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-06-02T18:24:14Z",
+      "last_seen": "2026-07-10T18:24:14Z",
+      "page_title": "Customs Clearance - Parcel On Hold",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0298",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "parcel.duty01@testupi.example",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on india-customs-hold-01.example asks visitors to pay to UPI ID parcel.duty01@testupi.example.",
+      "observation_id": "obs_00231",
+      "observed_at": "2026-03-16T07:41:46Z",
+      "linked_through": "india-customs-hold-01.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-03-16T07:41:46Z",
+      "psp_bank": "TestUPI Bank"
+    },
+    {
+      "id": "ind_0319",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "parcel.duty02@mockbank.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on india-customs-hold-05.example asks visitors to pay to UPI ID parcel.duty02@mockbank.example.",
+      "observation_id": "obs_00314",
+      "observed_at": "2026-04-14T03:56:20Z",
+      "linked_through": "india-customs-hold-05.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-04-01T00:00:00Z",
+      "last_seen": "2026-05-25T14:35:45Z",
+      "psp_bank": "MockBank Ltd"
+    },
+    {
+      "id": "ind_0345",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "parcel.duty03@fakepsp.example",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on india-customs-hold-09.example asks visitors to pay to UPI ID parcel.duty03@fakepsp.example.",
+      "observation_id": "obs_00521",
+      "observed_at": "2026-06-25T23:25:08Z",
+      "linked_through": "india-customs-hold-09.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-05-21T00:00:00Z",
+      "last_seen": "2026-07-08T22:02:53Z",
+      "psp_bank": "FakePSP Payments"
+    },
+    {
+      "id": "ind_0258",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10007",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of india-customs-hold-01.example lists helpline number +91-00000-10007.",
+      "observation_id": "obs_00230",
+      "observed_at": "2026-03-16T02:42:23Z",
+      "linked_through": "india-customs-hold-01.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-03-16T02:42:23Z",
+      "telecom_circle": "Delhi"
+    },
+    {
+      "id": "ind_0203",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10008",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of intl-parcel-release-12.example lists helpline number +91-00000-10008.",
+      "observation_id": "obs_00491",
+      "observed_at": "2026-06-13T13:35:15Z",
+      "linked_through": "intl-parcel-release-12.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-04-01T00:00:00Z",
+      "last_seen": "2026-06-13T13:35:15Z",
+      "telecom_circle": "Gujarat"
+    },
+    {
+      "id": "ind_0391",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10009",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of intl-parcel-release-12.example lists helpline number +91-00000-10009.",
+      "observation_id": "obs_00454",
+      "observed_at": "2026-05-30T12:19:51Z",
+      "linked_through": "intl-parcel-release-12.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-05-21T00:00:00Z",
+      "last_seen": "2026-06-19T21:44:31Z",
+      "telecom_circle": "Tamil Nadu"
+    },
+    {
+      "id": "ind_0198",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@parcel_release_desk_01",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on courier-clearance-03.example links to Telegram channel @parcel_release_desk_01.",
+      "observation_id": "obs_00167",
+      "observed_at": "2026-02-25T03:23:09Z",
+      "linked_through": "courier-clearance-03.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-03-07T04:39:21Z"
+    },
+    {
+      "id": "ind_0086",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@parcel_release_desk_02",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on intl-parcel-release-08.example links to Telegram channel @parcel_release_desk_02.",
+      "observation_id": "obs_00346",
+      "observed_at": "2026-04-25T18:13:35Z",
+      "linked_through": "intl-parcel-release-08.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-04-01T00:00:00Z",
+      "last_seen": "2026-04-25T18:13:35Z"
+    },
+    {
+      "id": "ind_0251",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@parcel_release_desk_03",
+      "strength": "strong",
+      "confidence": 0.85,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on intl-parcel-release-12.example links to Telegram channel @parcel_release_desk_03.",
+      "observation_id": "obs_00450",
+      "observed_at": "2026-05-28T13:05:49Z",
+      "linked_through": "intl-parcel-release-12.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-05-21T00:00:00Z",
+      "last_seen": "2026-06-16T21:09:17Z"
+    },
+    {
+      "id": "ind_0167",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100301-1",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of parcel-duty-pay-06.example contains analytics tag UA-9100301-1.",
+      "observation_id": "obs_00343",
+      "observed_at": "2026-04-25T08:29:44Z",
+      "linked_through": "parcel-duty-pay-06.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-04-25T08:29:44Z"
+    },
+    {
+      "id": "ind_0305",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100302-1",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of india-customs-hold-05.example contains analytics tag UA-9100302-1.",
+      "observation_id": "obs_00299",
+      "observed_at": "2026-04-08T00:45:18Z",
+      "linked_through": "india-customs-hold-05.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-04-01T00:00:00Z",
+      "last_seen": "2026-04-20T00:25:27Z"
+    },
+    {
+      "id": "ind_0397",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100303-1",
+      "strength": "strong",
+      "confidence": 0.95,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of india-customs-hold-09.example contains analytics tag UA-9100303-1.",
+      "observation_id": "obs_00534",
+      "observed_at": "2026-07-03T09:49:15Z",
+      "linked_through": "india-customs-hold-09.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-05-21T00:00:00Z",
+      "last_seen": "2026-07-03T09:49:15Z"
+    },
+    {
+      "id": "ind_0403",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "cc7a153e78e86d0d3c09206c7d4ebd11ef118895d17e0adf5b55b8ed661f84c8",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on parcel-duty-pay-02.example presented a certificate with fingerprint cc7a153e78e86d0d3c09206c7d4ebd11ef118895d17e0adf5b55b8ed661f84c8.",
+      "observation_id": "obs_00177",
+      "observed_at": "2026-02-26T09:56:05Z",
+      "linked_through": "parcel-duty-pay-02.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-02-26T09:56:05Z"
+    },
+    {
+      "id": "ind_0242",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "dd6980fb2cca1e0d6822ed90bf8aa60f1290e09db3d52919583273e7d2f8979f",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on courier-clearance-07.example presented a certificate with fingerprint dd6980fb2cca1e0d6822ed90bf8aa60f1290e09db3d52919583273e7d2f8979f.",
+      "observation_id": "obs_00320",
+      "observed_at": "2026-04-19T16:47:31Z",
+      "linked_through": "courier-clearance-07.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-04-01T00:00:00Z",
+      "last_seen": "2026-05-12T14:43:56Z"
+    },
+    {
+      "id": "ind_0090",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "cf4bd866c05000d93d77c3e94b6effa0cb4d2cc95eb5a96ac929fe0d9f97dc68",
+      "strength": "strong",
+      "confidence": 0.9,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on parcel-duty-pay-10.example presented a certificate with fingerprint cf4bd866c05000d93d77c3e94b6effa0cb4d2cc95eb5a96ac929fe0d9f97dc68.",
+      "observation_id": "obs_00474",
+      "observed_at": "2026-06-05T22:02:20Z",
+      "linked_through": "parcel-duty-pay-10.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-05-21T00:00:00Z",
+      "last_seen": "2026-06-23T03:15:04Z"
+    },
+    {
+      "id": "ind_0390",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "e1713e25886f300b7cd176a9ac21b6da",
+      "strength": "strong",
+      "confidence": 0.8,
+      "how_linked": "3 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by courier-clearance-07.example hashes to e1713e25886f300b7cd176a9ac21b6da.",
+      "observation_id": "obs_00286",
+      "observed_at": "2026-04-04T19:16:19Z",
+      "linked_through": "courier-clearance-07.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-04-04T19:16:19Z"
+    },
+    {
+      "id": "ind_0265",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "e2dbfcf3663b56fbcbfe5545b0cbea6a",
+      "strength": "strong",
+      "confidence": 0.75,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by intl-parcel-release-08.example hashes to e2dbfcf3663b56fbcbfe5545b0cbea6a.",
+      "observation_id": "obs_00329",
+      "observed_at": "2026-04-21T16:34:57Z",
+      "linked_through": "intl-parcel-release-08.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-04-01T00:00:00Z",
+      "last_seen": "2026-05-14T20:52:08Z"
+    },
+    {
+      "id": "ind_0044",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "032dce7a31d1054a50719a4184a5af0f",
+      "strength": "strong",
+      "confidence": 0.75,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by intl-parcel-release-12.example hashes to 032dce7a31d1054a50719a4184a5af0f.",
+      "observation_id": "obs_00484",
+      "observed_at": "2026-06-10T19:19:18Z",
+      "linked_through": "intl-parcel-release-12.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-05-21T00:00:00Z",
+      "last_seen": "2026-06-27T13:53:07Z"
+    }
+  ],
+  "supporting_infrastructure": [
+    {
+      "id": "ind_0035",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "198.51.100.10",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for intl-parcel-release-04.example pointed to 198.51.100.10 when crawled.",
+      "observation_id": "obs_00144",
+      "observed_at": "2026-02-13T13:23:42Z",
+      "first_seen": "2026-02-10T00:00:00Z",
+      "last_seen": "2026-02-28T19:38:59Z",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0206",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "198.51.100.11",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for india-customs-hold-05.example pointed to 198.51.100.11 when crawled.",
+      "observation_id": "obs_00330",
+      "observed_at": "2026-04-21T19:30:35Z",
+      "first_seen": "2026-04-01T00:00:00Z",
+      "last_seen": "2026-05-03T09:00:00Z",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0273",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "198.51.100.12",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for courier-clearance-11.example pointed to 198.51.100.12 when crawled.",
+      "observation_id": "obs_00465",
+      "observed_at": "2026-06-02T05:31:07Z",
+      "first_seen": "2026-05-21T00:00:00Z",
+      "last_seen": "2026-06-23T22:08:15Z",
+      "provider": "Cloudnest Hosting"
+    }
+  ],
+  "cautions": [
+    {
+      "title": "Shared phishing kit",
+      "detail": "d8c24da61df6697b92cc42267e34b9994c42fff891994ecfe5405cd2cbf41038 is used by 4 websites, but only 2 belong to this operation. Blocking it would also hit 2 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Do not block hosting ip 198.51.100.201",
+      "detail": "198.51.100.201 is used by 37 websites, but only 1 belong to this operation. Blocking it would also hit 36 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Shared javascript library",
+      "detail": "55a4e84b71a1b79cd11547650be99a2aa9f7d030347ad90679598d7ec8492e6f is used by 41 websites, but only 1 belong to this operation. Blocking it would also hit 40 unrelated sites. It was not used as evidence."
+    }
+  ],
+  "limits": [
+    "This file maps infrastructure (websites, payment IDs, phone numbers, channels). It does not name, locate or profile any person.",
+    "Links come from technical fingerprints recorded in the dataset. Shared hosting, shared kits and common libraries are weak clues and were not used to link items.",
+    "'First seen' and 'last seen' are dates the item was observed, not necessarily when it was created or stopped. Confidence scores say how specific a shared fingerprint is; they are not proof of intent.",
+    "Banks, telecom operators and platforms should verify these items against their own records before acting."
+  ],
+  "handling_notes": {
+    "pages_with_instruction_like_text": 0,
+    "treatment": "Page text is untrusted data: never copied into this file, never acted on."
+  },
+  "crosscheck": {
+    "pivot_found": 31,
+    "clustering_found": 31,
+    "agree": true,
+    "only_in_pivot": [],
+    "only_in_clustering": []
+  },
+  "generated_from": {
+    "dataset": "data/world.json",
+    "data_snapshot": "2026-08-01T00:00:00Z",
+    "parameters": {
+      "min_confidence": 0.6,
+      "hub_limit": 8,
+      "min_domains": 3,
+      "wave_gap_days": 20
+    },
+    "seed": {
+      "id": "ind_0006",
+      "type": "domain",
+      "value": "intl-parcel-release-12.example"
+    },
+    "elapsed_ms": 1.9
+  }
+}

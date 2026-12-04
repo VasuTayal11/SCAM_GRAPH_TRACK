@@ -1,0 +1,1061 @@
+{
+  "schema_version": "1.0",
+  "case_id": "CASE-FC03398C",
+  "status": "operation_found",
+  "verdict": "Likely coordinated operation (infrastructure link)",
+  "headline": "Net Banking KYC Re-verification: 16 websites, 3 payment IDs, 3 phone numbers",
+  "summary": {
+    "plain_language": "This case file describes one connected operation: 16 websites, 3 UPI payment IDs, 3 phone numbers and 3 Telegram channels, tied together by shared tracking codes, certificates, payment IDs and phone numbers. The pages present themselves as “Net Banking KYC Re-verification”. The sites appeared in 3 waves between 20 Jan 2026 and 01 Jul 2026, about every 47 days. Each wave replaced the last but re-used some of the same payment IDs, phone numbers or tracking codes, which is how the waves can be linked. None of the 16 sites has been seen since 01 Jul 2026, so they may already be offline; keeping records matters as much as takedown. Confidence that these items belong together: Medium. This is a finding about websites, payment IDs and phone numbers only; it does not identify any person.",
+    "at_a_glance": {
+      "websites": 16,
+      "websites_recently_active": 0,
+      "upi_ids": 3,
+      "phone_numbers": 3,
+      "telegram_channels": 3,
+      "tracking_ids": 3,
+      "certificates": 3,
+      "favicons": 3,
+      "supporting_ips": 4,
+      "waves": 3,
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-07-01T11:21:35Z",
+      "days_between_waves": 47
+    },
+    "confidence": {
+      "level": "Medium",
+      "weakest_link": 0.65,
+      "share_at_or_above_0.80": 0.0,
+      "independent_evidence_kinds": 6,
+      "explanation": "6 different kinds of shared evidence connect these items; 0% of the links score 0.80 or higher and the weakest scores 0.65. This is confidence that the items belong together, not proof of intent."
+    }
+  },
+  "confidence_meaning": "Per-item confidence = strength of the weakest link on the chain from the starting point to that item (1.00 strongest). 'how_linked' describes the last link.",
+  "actions": [
+    {
+      "priority": 1,
+      "title": "Stop the money",
+      "who": [
+        {
+          "role": "Payment service banks (UPI)",
+          "targets": [
+            {
+              "entity": "FakePSP Payments",
+              "count": 1,
+              "items": [
+                "kyc.update01@fakepsp.example"
+              ]
+            },
+            {
+              "entity": "TestUPI Bank",
+              "count": 1,
+              "items": [
+                "kyc.update02@testupi.example"
+              ]
+            },
+            {
+              "entity": "MockBank Ltd",
+              "count": 1,
+              "items": [
+                "kyc.update03@mockbank.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 20 Jan 2026 to 01 Jul 2026.",
+      "why": "Every one of these IDs was seen collecting payments on a site of this operation.",
+      "indicator_ids": [
+        "ind_0275",
+        "ind_0050",
+        "ind_0104"
+      ]
+    },
+    {
+      "priority": 2,
+      "title": "Take the sites down, then watch for copies",
+      "who": [
+        {
+          "role": "Domain registrars",
+          "targets": [
+            {
+              "entity": "NameHarbor Registrar",
+              "count": 5,
+              "items": [
+                "kyc-reverify-08.example",
+                "netbank-kyc-help-15.example",
+                "netbank-kyc-help-11.example",
+                "netbank-kyc-help-07.example",
+                "bank-kyc-update-01.example"
+              ]
+            },
+            {
+              "entity": "IndiaReg Mock Ltd",
+              "count": 4,
+              "items": [
+                "bank-kyc-update-05.example",
+                "kyc-reverify-16.example",
+                "kyc-reverify-12.example",
+                "bank-kyc-update-13.example"
+              ]
+            },
+            {
+              "entity": "QuickReg Services",
+              "count": 4,
+              "items": [
+                "acct-freeze-verify-06.example",
+                "netbank-kyc-help-03.example",
+                "acct-freeze-verify-10.example",
+                "kyc-reverify-04.example"
+              ]
+            },
+            {
+              "entity": "Bytegate Domains",
+              "count": 3,
+              "items": [
+                "acct-freeze-verify-14.example",
+                "acct-freeze-verify-02.example",
+                "bank-kyc-update-09.example"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Hosting providers",
+          "targets": [
+            {
+              "entity": "BluePeak Servers",
+              "count": 5,
+              "items": [
+                "acct-freeze-verify-14.example",
+                "kyc-reverify-12.example",
+                "netbank-kyc-help-11.example",
+                "acct-freeze-verify-10.example",
+                "bank-kyc-update-09.example"
+              ]
+            },
+            {
+              "entity": "Mistral Datacentre",
+              "count": 5,
+              "items": [
+                "bank-kyc-update-13.example",
+                "acct-freeze-verify-02.example",
+                "netbank-kyc-help-03.example",
+                "kyc-reverify-04.example",
+                "bank-kyc-update-01.example"
+              ]
+            },
+            {
+              "entity": "Cloudnest Hosting",
+              "count": 4,
+              "items": [
+                "kyc-reverify-08.example",
+                "bank-kyc-update-05.example",
+                "acct-freeze-verify-06.example",
+                "netbank-kyc-help-07.example"
+              ]
+            },
+            {
+              "entity": "Veloxhost India",
+              "count": 2,
+              "items": [
+                "kyc-reverify-16.example",
+                "netbank-kyc-help-15.example"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Ask whether the 16 sites are still live (none seen since 01 Jul 2026), suspend any that are, and keep registration and hosting logs. New sites appeared about every 47 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs.",
+      "why": "These are the pages victims are sent to. Do not block hosting IPs: see Cautions.",
+      "indicator_ids": [
+        "ind_0018",
+        "ind_0051",
+        "ind_0076",
+        "ind_0100",
+        "ind_0105",
+        "ind_0180",
+        "ind_0192",
+        "ind_0204",
+        "ind_0313",
+        "ind_0341",
+        "ind_0350",
+        "ind_0364",
+        "ind_0409",
+        "ind_0437",
+        "ind_0469",
+        "ind_0485"
+      ]
+    },
+    {
+      "priority": 3,
+      "title": "Cut the contact lines",
+      "who": [
+        {
+          "role": "Telecom operators (by circle)",
+          "targets": [
+            {
+              "entity": "Kerala circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10004"
+              ]
+            },
+            {
+              "entity": "Rajasthan circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10005"
+              ]
+            },
+            {
+              "entity": "Gujarat circle",
+              "count": 1,
+              "items": [
+                "+91-00000-10006"
+              ]
+            }
+          ]
+        },
+        {
+          "role": "Telegram",
+          "targets": [
+            {
+              "entity": "Channel review team",
+              "count": 3,
+              "items": [
+                "@acct_kyc_help_01",
+                "@acct_kyc_help_02",
+                "@acct_kyc_help_03"
+              ]
+            }
+          ]
+        }
+      ],
+      "what": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels.",
+      "why": "Victims are told to call, message or join these; they connect the waves to each other.",
+      "indicator_ids": [
+        "ind_0323",
+        "ind_0122",
+        "ind_0285",
+        "ind_0300",
+        "ind_0195",
+        "ind_0133"
+      ]
+    }
+  ],
+  "who_acts_on_what": [
+    {
+      "role": "Payment service banks",
+      "acts_on": "3 UPI IDs",
+      "request": "Review and, if confirmed, restrict collection on these 3 UPI IDs and keep account and transaction records from 20 Jan 2026 to 01 Jul 2026."
+    },
+    {
+      "role": "Domain registrars and hosting providers",
+      "acts_on": "16 sites",
+      "request": "Ask whether the 16 sites are still live (none seen since 01 Jul 2026), suspend any that are, and keep registration and hosting logs. New sites appeared about every 47 days, so also watch for replacements that re-use the same tracking IDs, certificates or payment IDs."
+    },
+    {
+      "role": "Telecom operators and Telegram",
+      "acts_on": "3 numbers, 3 channels",
+      "request": "Review and, if confirmed, disable these 3 phone numbers and 3 Telegram channels."
+    },
+    {
+      "role": "Investigating officer / cyber-crime cell",
+      "acts_on": "the whole case",
+      "request": "Register one linked case. A complaint that mentions any item in this file belongs to this operation. Use this file as the evidence index and send the JSON to the teams above."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-01-26",
+      "kind": "wave",
+      "event": "Wave 1 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example acct-freeze-verify-02.example).",
+      "refs": [
+        "ind_0204",
+        "ind_0485",
+        "ind_0437"
+      ]
+    },
+    {
+      "date": "2026-03-12",
+      "kind": "wave",
+      "event": "Wave 2 begins: 4 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example netbank-kyc-help-07.example).",
+      "refs": [
+        "ind_0409",
+        "ind_0076",
+        "ind_0051"
+      ]
+    },
+    {
+      "date": "2026-04-02",
+      "kind": "reuse",
+      "event": "A wave-2 site (bank-kyc-update-05.example) re-uses the upi payment id kyc.update01@fakepsp.example first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0076",
+        "ind_0275"
+      ],
+      "observation_id": "obs_00274"
+    },
+    {
+      "date": "2026-04-05",
+      "kind": "reuse",
+      "event": "A wave-2 site (acct-freeze-verify-06.example) re-uses the tls certificate 9646a4e2f3143ed24236...8a40b526 first used in wave 1. This re-use is what links the waves.",
+      "refs": [
+        "ind_0341",
+        "ind_0064"
+      ],
+      "observation_id": "obs_00290"
+    },
+    {
+      "date": "2026-04-30",
+      "kind": "wave",
+      "event": "Wave 3 begins: 8 websites, 1 payment ID, 1 phone number and 1 Telegram channel first seen (for example netbank-kyc-help-11.example).",
+      "refs": [
+        "ind_0313",
+        "ind_0105",
+        "ind_0469"
+      ]
+    },
+    {
+      "date": "2026-05-06",
+      "kind": "reuse",
+      "event": "A wave-3 site (kyc-reverify-12.example) re-uses the telegram channel @acct_kyc_help_02 first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0105",
+        "ind_0195"
+      ],
+      "observation_id": "obs_00385"
+    },
+    {
+      "date": "2026-05-26",
+      "kind": "reuse",
+      "event": "A wave-3 site (bank-kyc-update-09.example) re-uses the analytics tracking id UA-9100202-1 first used in wave 2. This re-use is what links the waves.",
+      "refs": [
+        "ind_0469",
+        "ind_0092"
+      ],
+      "observation_id": "obs_00444"
+    },
+    {
+      "date": "2026-07-01",
+      "kind": "latest",
+      "event": "Most recent sighting of any item in this operation.",
+      "refs": []
+    },
+    {
+      "date": "2026-08-01",
+      "kind": "snapshot",
+      "event": "Data snapshot: 0 sites seen within the previous 30 days.",
+      "refs": []
+    }
+  ],
+  "indicators": [
+    {
+      "id": "ind_0204",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "acct-freeze-verify-02.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on acct-freeze-verify-02.example presented a certificate with fingerprint 9646a4e2f3143ed242362a3c738024285910980161c3c470a319f2c38a40b526.",
+      "observation_id": "obs_00172",
+      "observed_at": "2026-02-25T14:00:39Z",
+      "linked_through": "9646a4e2f3143ed242362a3c738024285910980161c3c470a319f2c38a40b526",
+      "link_kind": "TLS cert used by",
+      "first_seen": "2026-01-26T05:29:00Z",
+      "last_seen": "2026-02-28T05:29:00Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "Bytegate Domains",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0485",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "bank-kyc-update-01.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on bank-kyc-update-01.example asks visitors to pay to UPI ID kyc.update01@fakepsp.example.",
+      "observation_id": "obs_00121",
+      "observed_at": "2026-02-02T02:14:38Z",
+      "linked_through": "kyc.update01@fakepsp.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-01-27T16:16:35Z",
+      "last_seen": "2026-02-21T16:16:35Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0437",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "kyc-reverify-04.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by kyc-reverify-04.example hashes to d98b3c7f37e8524c21b1044465897b6c.",
+      "observation_id": "obs_00134",
+      "observed_at": "2026-02-10T01:29:56Z",
+      "linked_through": "d98b3c7f37e8524c21b1044465897b6c",
+      "link_kind": "favicon used by",
+      "first_seen": "2026-01-29T10:31:01Z",
+      "last_seen": "2026-02-26T10:31:01Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "QuickReg Services",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0350",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "netbank-kyc-help-03.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on netbank-kyc-help-03.example presented a certificate with fingerprint 9646a4e2f3143ed242362a3c738024285910980161c3c470a319f2c38a40b526.",
+      "observation_id": "obs_00175",
+      "observed_at": "2026-02-25T21:03:31Z",
+      "linked_through": "9646a4e2f3143ed242362a3c738024285910980161c3c470a319f2c38a40b526",
+      "link_kind": "TLS cert used by",
+      "first_seen": "2026-01-30T16:38:12Z",
+      "last_seen": "2026-02-28T16:38:12Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "QuickReg Services",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0409",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "netbank-kyc-help-07.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on netbank-kyc-help-07.example asks visitors to pay to UPI ID kyc.update02@testupi.example.",
+      "observation_id": "obs_00253",
+      "observed_at": "2026-03-23T11:20:15Z",
+      "linked_through": "kyc.update02@testupi.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-03-12T07:14:04Z",
+      "last_seen": "2026-04-16T07:14:04Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0076",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "bank-kyc-update-05.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of bank-kyc-update-05.example contains analytics tag UA-9100202-1.",
+      "observation_id": "obs_00246",
+      "observed_at": "2026-03-20T18:12:20Z",
+      "linked_through": "UA-9100202-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-03-12T17:49:08Z",
+      "last_seen": "2026-04-10T17:49:08Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0051",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "kyc-reverify-08.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by kyc-reverify-08.example hashes to 9f0fb1f8f17a10f3e51a567e96dc150b.",
+      "observation_id": "obs_00232",
+      "observed_at": "2026-03-17T06:36:22Z",
+      "linked_through": "9f0fb1f8f17a10f3e51a567e96dc150b",
+      "link_kind": "favicon used by",
+      "first_seen": "2026-03-14T00:04:45Z",
+      "last_seen": "2026-04-28T00:04:45Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0341",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "acct-freeze-verify-06.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of acct-freeze-verify-06.example contains analytics tag UA-9100202-1.",
+      "observation_id": "obs_00272",
+      "observed_at": "2026-04-01T20:52:45Z",
+      "linked_through": "UA-9100202-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-03-14T17:48:46Z",
+      "last_seen": "2026-04-14T17:48:46Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "QuickReg Services",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0313",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "netbank-kyc-help-11.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "6 domains share this UPI payment ID - a moderately specific link.",
+      "evidence": "Payment form on netbank-kyc-help-11.example asks visitors to pay to UPI ID kyc.update03@mockbank.example.",
+      "observation_id": "obs_00383",
+      "observed_at": "2026-05-06T05:00:08Z",
+      "linked_through": "kyc.update03@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-04-30T21:41:41Z",
+      "last_seen": "2026-05-28T21:41:41Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "NameHarbor Registrar",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0105",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "kyc-reverify-12.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on kyc-reverify-12.example links to Telegram channel @acct_kyc_help_03.",
+      "observation_id": "obs_00410",
+      "observed_at": "2026-05-15T09:37:12Z",
+      "linked_through": "@acct_kyc_help_03",
+      "link_kind": "channel promoted by",
+      "first_seen": "2026-05-03T06:34:28Z",
+      "last_seen": "2026-06-01T06:34:28Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0469",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "bank-kyc-update-09.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "6 domains share this UPI payment ID - a moderately specific link.",
+      "evidence": "Payment form on bank-kyc-update-09.example asks visitors to pay to UPI ID kyc.update03@mockbank.example.",
+      "observation_id": "obs_00443",
+      "observed_at": "2026-05-26T07:24:36Z",
+      "linked_through": "kyc.update03@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-05-03T08:42:31Z",
+      "last_seen": "2026-06-03T08:42:31Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "Bytegate Domains",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0364",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "acct-freeze-verify-10.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "6 domains share this analytics tracking ID - a moderately specific link.",
+      "evidence": "Page source of acct-freeze-verify-10.example contains analytics tag UA-9100203-1.",
+      "observation_id": "obs_00442",
+      "observed_at": "2026-05-26T05:04:13Z",
+      "linked_through": "UA-9100203-1",
+      "link_kind": "tracking ID used by",
+      "first_seen": "2026-05-06T06:06:06Z",
+      "last_seen": "2026-06-13T06:06:06Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "QuickReg Services",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0192",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "netbank-kyc-help-15.example",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "6 domains share this UPI payment ID - a moderately specific link.",
+      "evidence": "Payment form on netbank-kyc-help-15.example asks visitors to pay to UPI ID kyc.update03@mockbank.example.",
+      "observation_id": "obs_00417",
+      "observed_at": "2026-05-17T07:31:47Z",
+      "linked_through": "kyc.update03@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-05-12T12:05:23Z",
+      "last_seen": "2026-06-13T12:05:23Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "NameHarbor Registrar",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0100",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "kyc-reverify-16.example",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "6 domains share this UPI payment ID - a moderately specific link.",
+      "evidence": "Payment form on kyc-reverify-16.example asks visitors to pay to UPI ID kyc.update03@mockbank.example.",
+      "observation_id": "obs_00426",
+      "observed_at": "2026-05-21T21:50:20Z",
+      "linked_through": "kyc.update03@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-05-15T04:08:02Z",
+      "last_seen": "2026-06-18T04:08:02Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Veloxhost India"
+    },
+    {
+      "id": "ind_0180",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "bank-kyc-update-13.example",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "6 domains share this UPI payment ID - a moderately specific link.",
+      "evidence": "Payment form on bank-kyc-update-13.example asks visitors to pay to UPI ID kyc.update03@mockbank.example.",
+      "observation_id": "obs_00472",
+      "observed_at": "2026-06-05T02:15:27Z",
+      "linked_through": "kyc.update03@mockbank.example",
+      "link_kind": "UPI payment ID used by",
+      "first_seen": "2026-05-20T11:21:35Z",
+      "last_seen": "2026-07-01T11:21:35Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "IndiaReg Mock Ltd",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0018",
+      "type": "domain",
+      "type_label": "Website",
+      "value": "acct-freeze-verify-14.example",
+      "strength": "starting point",
+      "confidence": 1.0,
+      "how_linked": "Starting point you provided.",
+      "evidence": "Seed of the investigation.",
+      "first_seen": "2026-05-20T17:02:39Z",
+      "last_seen": "2026-06-16T17:02:39Z",
+      "page_title": "Net Banking KYC Re-verification",
+      "registrar": "Bytegate Domains",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0275",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "kyc.update01@fakepsp.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on bank-kyc-update-05.example asks visitors to pay to UPI ID kyc.update01@fakepsp.example.",
+      "observation_id": "obs_00274",
+      "observed_at": "2026-04-02T06:48:37Z",
+      "linked_through": "bank-kyc-update-05.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-04-02T06:48:37Z",
+      "psp_bank": "FakePSP Payments"
+    },
+    {
+      "id": "ind_0050",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "kyc.update02@testupi.example",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this UPI payment ID - a highly specific link.",
+      "evidence": "Payment form on bank-kyc-update-05.example asks visitors to pay to UPI ID kyc.update02@testupi.example.",
+      "observation_id": "obs_00259",
+      "observed_at": "2026-03-25T14:37:56Z",
+      "linked_through": "bank-kyc-update-05.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-03-11T00:00:00Z",
+      "last_seen": "2026-03-25T14:37:56Z",
+      "psp_bank": "TestUPI Bank"
+    },
+    {
+      "id": "ind_0104",
+      "type": "upi_id",
+      "type_label": "UPI payment ID",
+      "value": "kyc.update03@mockbank.example",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "6 domains share this UPI payment ID - a moderately specific link.",
+      "evidence": "Payment form on acct-freeze-verify-14.example asks visitors to pay to UPI ID kyc.update03@mockbank.example.",
+      "observation_id": "obs_00460",
+      "observed_at": "2026-05-31T18:05:05Z",
+      "linked_through": "acct-freeze-verify-14.example",
+      "link_kind": "collects payment via",
+      "first_seen": "2026-04-30T00:00:00Z",
+      "last_seen": "2026-06-05T02:15:27Z",
+      "psp_bank": "MockBank Ltd"
+    },
+    {
+      "id": "ind_0323",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10004",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of bank-kyc-update-01.example lists helpline number +91-00000-10004.",
+      "observation_id": "obs_00137",
+      "observed_at": "2026-02-10T22:13:43Z",
+      "linked_through": "bank-kyc-update-01.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-02-10T22:13:43Z",
+      "telecom_circle": "Kerala"
+    },
+    {
+      "id": "ind_0122",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10005",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of bank-kyc-update-05.example lists helpline number +91-00000-10005.",
+      "observation_id": "obs_00295",
+      "observed_at": "2026-04-07T08:36:12Z",
+      "linked_through": "bank-kyc-update-05.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-03-11T00:00:00Z",
+      "last_seen": "2026-04-26T22:58:11Z",
+      "telecom_circle": "Rajasthan"
+    },
+    {
+      "id": "ind_0285",
+      "type": "phone",
+      "type_label": "Phone number",
+      "value": "+91-00000-10006",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this phone number - a highly specific link.",
+      "evidence": "Contact section of bank-kyc-update-09.example lists helpline number +91-00000-10006.",
+      "observation_id": "obs_00409",
+      "observed_at": "2026-05-15T03:49:15Z",
+      "linked_through": "bank-kyc-update-09.example",
+      "link_kind": "lists phone",
+      "first_seen": "2026-04-30T00:00:00Z",
+      "last_seen": "2026-05-25T17:34:30Z",
+      "telecom_circle": "Gujarat"
+    },
+    {
+      "id": "ind_0300",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@acct_kyc_help_01",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on netbank-kyc-help-03.example links to Telegram channel @acct_kyc_help_01.",
+      "observation_id": "obs_00115",
+      "observed_at": "2026-01-30T17:18:10Z",
+      "linked_through": "netbank-kyc-help-03.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-02-10T03:09:09Z"
+    },
+    {
+      "id": "ind_0195",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@acct_kyc_help_02",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on kyc-reverify-12.example links to Telegram channel @acct_kyc_help_02.",
+      "observation_id": "obs_00385",
+      "observed_at": "2026-05-06T22:24:15Z",
+      "linked_through": "kyc-reverify-12.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-03-11T00:00:00Z",
+      "last_seen": "2026-05-06T22:24:15Z"
+    },
+    {
+      "id": "ind_0133",
+      "type": "telegram_channel",
+      "type_label": "Telegram channel",
+      "value": "@acct_kyc_help_03",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this Telegram channel - a highly specific link.",
+      "evidence": "Page on netbank-kyc-help-11.example links to Telegram channel @acct_kyc_help_03.",
+      "observation_id": "obs_00402",
+      "observed_at": "2026-05-12T23:24:01Z",
+      "linked_through": "netbank-kyc-help-11.example",
+      "link_kind": "promotes channel",
+      "first_seen": "2026-04-30T00:00:00Z",
+      "last_seen": "2026-05-15T09:37:12Z"
+    },
+    {
+      "id": "ind_0434",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100201-1",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of acct-freeze-verify-02.example contains analytics tag UA-9100201-1.",
+      "observation_id": "obs_00116",
+      "observed_at": "2026-01-31T09:27:39Z",
+      "linked_through": "acct-freeze-verify-02.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-02-13T04:36:34Z"
+    },
+    {
+      "id": "ind_0092",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100202-1",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this analytics tracking ID - a highly specific link.",
+      "evidence": "Page source of bank-kyc-update-09.example contains analytics tag UA-9100202-1.",
+      "observation_id": "obs_00444",
+      "observed_at": "2026-05-26T07:45:43Z",
+      "linked_through": "bank-kyc-update-09.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-03-11T00:00:00Z",
+      "last_seen": "2026-05-26T07:45:43Z"
+    },
+    {
+      "id": "ind_0474",
+      "type": "tracking_id",
+      "type_label": "Analytics tracking ID",
+      "value": "UA-9100203-1",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "6 domains share this analytics tracking ID - a moderately specific link.",
+      "evidence": "Page source of acct-freeze-verify-14.example contains analytics tag UA-9100203-1.",
+      "observation_id": "obs_00469",
+      "observed_at": "2026-06-03T15:51:53Z",
+      "linked_through": "acct-freeze-verify-14.example",
+      "link_kind": "uses tracking ID",
+      "first_seen": "2026-04-30T00:00:00Z",
+      "last_seen": "2026-06-17T23:06:59Z"
+    },
+    {
+      "id": "ind_0064",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "9646a4e2f3143ed242362a3c738024285910980161c3c470a319f2c38a40b526",
+      "strength": "strong",
+      "confidence": 0.7,
+      "how_linked": "3 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on acct-freeze-verify-06.example presented a certificate with fingerprint 9646a4e2f3143ed242362a3c738024285910980161c3c470a319f2c38a40b526.",
+      "observation_id": "obs_00290",
+      "observed_at": "2026-04-05T15:49:56Z",
+      "linked_through": "acct-freeze-verify-06.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-04-05T15:49:56Z"
+    },
+    {
+      "id": "ind_0215",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "e5d4d7162532cf3f524c18b90e178d1aa33fc5a30aaa2f14a3c6014ec245514a",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on acct-freeze-verify-06.example presented a certificate with fingerprint e5d4d7162532cf3f524c18b90e178d1aa33fc5a30aaa2f14a3c6014ec245514a.",
+      "observation_id": "obs_00289",
+      "observed_at": "2026-04-05T00:14:10Z",
+      "linked_through": "acct-freeze-verify-06.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-03-11T00:00:00Z",
+      "last_seen": "2026-04-08T04:35:59Z"
+    },
+    {
+      "id": "ind_0201",
+      "type": "ssl_cert_hash",
+      "type_label": "TLS certificate",
+      "value": "0a44d5382dc2894936e1945744e5d5f996655b7d6b20706f313c3dc77fe19660",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this TLS certificate - a highly specific link.",
+      "evidence": "TLS handshake on netbank-kyc-help-11.example presented a certificate with fingerprint 0a44d5382dc2894936e1945744e5d5f996655b7d6b20706f313c3dc77fe19660.",
+      "observation_id": "obs_00418",
+      "observed_at": "2026-05-17T09:00:39Z",
+      "linked_through": "netbank-kyc-help-11.example",
+      "link_kind": "uses TLS cert",
+      "first_seen": "2026-04-30T00:00:00Z",
+      "last_seen": "2026-05-28T22:13:29Z"
+    },
+    {
+      "id": "ind_0143",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "d98b3c7f37e8524c21b1044465897b6c",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by acct-freeze-verify-02.example hashes to d98b3c7f37e8524c21b1044465897b6c.",
+      "observation_id": "obs_00131",
+      "observed_at": "2026-02-09T17:11:48Z",
+      "linked_through": "acct-freeze-verify-02.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-02-10T01:29:56Z"
+    },
+    {
+      "id": "ind_0027",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "9f0fb1f8f17a10f3e51a567e96dc150b",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by acct-freeze-verify-06.example hashes to 9f0fb1f8f17a10f3e51a567e96dc150b.",
+      "observation_id": "obs_00304",
+      "observed_at": "2026-04-08T20:49:56Z",
+      "linked_through": "acct-freeze-verify-06.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-03-11T00:00:00Z",
+      "last_seen": "2026-04-08T20:49:56Z"
+    },
+    {
+      "id": "ind_0291",
+      "type": "favicon_hash",
+      "type_label": "Favicon",
+      "value": "c84d9d1b3a9bf0e2327051b3c0d05ead",
+      "strength": "strong",
+      "confidence": 0.65,
+      "how_linked": "2 domains share this favicon - a highly specific link.",
+      "evidence": "Favicon served by acct-freeze-verify-10.example hashes to c84d9d1b3a9bf0e2327051b3c0d05ead.",
+      "observation_id": "obs_00483",
+      "observed_at": "2026-06-10T15:32:11Z",
+      "linked_through": "acct-freeze-verify-10.example",
+      "link_kind": "uses favicon",
+      "first_seen": "2026-04-30T00:00:00Z",
+      "last_seen": "2026-06-10T15:32:11Z"
+    }
+  ],
+  "supporting_infrastructure": [
+    {
+      "id": "ind_0268",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "192.0.2.30",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for netbank-kyc-help-03.example pointed to 192.0.2.30 when crawled.",
+      "observation_id": "obs_00124",
+      "observed_at": "2026-02-07T12:51:17Z",
+      "first_seen": "2026-01-20T00:00:00Z",
+      "last_seen": "2026-02-19T20:58:31Z",
+      "provider": "Mistral Datacentre"
+    },
+    {
+      "id": "ind_0271",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "192.0.2.31",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for kyc-reverify-08.example pointed to 192.0.2.31 when crawled.",
+      "observation_id": "obs_00258",
+      "observed_at": "2026-03-25T02:48:56Z",
+      "first_seen": "2026-03-11T00:00:00Z",
+      "last_seen": "2026-04-09T20:39:49Z",
+      "provider": "Cloudnest Hosting"
+    },
+    {
+      "id": "ind_0080",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "192.0.2.32",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (4 of 4). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for kyc-reverify-12.example pointed to 192.0.2.32 when crawled.",
+      "observation_id": "obs_00397",
+      "observed_at": "2026-05-12T04:21:12Z",
+      "first_seen": "2026-04-30T00:00:00Z",
+      "last_seen": "2026-05-31T02:01:19Z",
+      "provider": "BluePeak Servers"
+    },
+    {
+      "id": "ind_0348",
+      "type": "ip",
+      "type_label": "Hosting IP",
+      "value": "192.0.2.77",
+      "strength": "supporting",
+      "confidence": 0.4,
+      "how_linked": "Used only by websites in this operation (2 of 2). Supporting evidence only; shared infrastructure is never used to link sites.",
+      "evidence": "DNS A record for kyc-reverify-16.example pointed to 192.0.2.77 when crawled.",
+      "observation_id": "obs_00478",
+      "observed_at": "2026-06-06T22:41:12Z",
+      "first_seen": "2026-04-25T00:00:00Z",
+      "last_seen": "2026-06-13T01:20:55Z",
+      "provider": "Veloxhost India"
+    }
+  ],
+  "cautions": [
+    {
+      "title": "Do not block hosting ip 203.0.113.210",
+      "detail": "203.0.113.210 is used by 7 websites, but only 1 belong to this operation. Blocking it would also hit 6 unrelated sites. It was not used as evidence. Hosting appears to have changed hands: observations resume after a 295-day gap (2025-08-02 -> 2026-05-25), so older tenants are unrelated."
+    },
+    {
+      "title": "Do not block hosting ip 198.51.100.200",
+      "detail": "198.51.100.200 is used by 38 websites, but only 1 belong to this operation. Blocking it would also hit 37 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Shared javascript library",
+      "detail": "55a4e84b71a1b79cd11547650be99a2aa9f7d030347ad90679598d7ec8492e6f is used by 41 websites, but only 1 belong to this operation. Blocking it would also hit 40 unrelated sites. It was not used as evidence."
+    },
+    {
+      "title": "Look-alike clue not followed: favicon",
+      "detail": "Shared by 3 domains that belong to 2 otherwise-independent groups (each has its own certificate / phone / UPI / tracking ID). A favicon is easy to copy from a real brand, so it cannot merge them; not followed."
+    }
+  ],
+  "limits": [
+    "This file maps infrastructure (websites, payment IDs, phone numbers, channels). It does not name, locate or profile any person.",
+    "Links come from technical fingerprints recorded in the dataset. Shared hosting, shared kits and common libraries are weak clues and were not used to link items.",
+    "'First seen' and 'last seen' are dates the item was observed, not necessarily when it was created or stopped. Confidence scores say how specific a shared fingerprint is; they are not proof of intent.",
+    "Banks, telecom operators and platforms should verify these items against their own records before acting."
+  ],
+  "handling_notes": {
+    "pages_with_instruction_like_text": 0,
+    "treatment": "Page text is untrusted data: never copied into this file, never acted on."
+  },
+  "crosscheck": {
+    "pivot_found": 34,
+    "clustering_found": 34,
+    "agree": true,
+    "only_in_pivot": [],
+    "only_in_clustering": []
+  },
+  "generated_from": {
+    "dataset": "data/world.json",
+    "data_snapshot": "2026-08-01T00:00:00Z",
+    "parameters": {
+      "min_confidence": 0.6,
+      "hub_limit": 8,
+      "min_domains": 3,
+      "wave_gap_days": 20
+    },
+    "seed": {
+      "id": "ind_0018",
+      "type": "domain",
+      "value": "acct-freeze-verify-14.example"
+    },
+    "elapsed_ms": 1.8
+  }
+}
