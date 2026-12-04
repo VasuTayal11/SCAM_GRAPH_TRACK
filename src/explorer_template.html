@@ -5,45 +5,72 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scam Graph Explorer</title>
 <style>
-:root{--bg:#f7f7f4;--panel:#ffffff;--ink:#1d1d1b;--mute:#6b6a65;--line:#dcdbd4;--accent:#1f5fbf;--warn:#a15c00;--canvas:#fbfbf8}
-@media (prefers-color-scheme:dark){:root{--bg:#161614;--panel:#1f1f1c;--ink:#ecebe5;--mute:#9a9990;--line:#34332e;--accent:#6aa3ff;--warn:#e0a24a;--canvas:#121210}}
+:root{--bg:#f3f5fb;--panel:rgba(255,255,255,.86);--solid:#ffffff;--ink:#141a2e;--mute:#667089;--line:#dde2f0;--accent:#4f46e5;--accent2:#06b6d4;--warn:#b45309;--canvas:#f6f8ff;--grid:rgba(79,70,229,.07);--glow:0;--shadow:0 8px 30px rgba(30,40,90,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#070b18;--panel:rgba(16,22,44,.82);--solid:#10162c;--ink:#e8ecff;--mute:#8b95b8;--line:#232c52;--accent:#8b8bff;--accent2:#22d3ee;--warn:#fbbf24;--canvas:#070b18;--grid:rgba(139,139,255,.07);--glow:1;--shadow:0 10px 40px rgba(0,0,0,.45)}}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:260px 1fr 380px;grid-template-rows:auto 1fr;min-height:0}
-header{grid-column:1/4;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
-header h1{font-size:16px;margin:0}header span{color:var(--mute);font-size:12px}
-aside,section.side{background:var(--panel);overflow:auto;padding:12px;min-height:0}
+body{font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:290px 1fr 400px;grid-template-rows:auto 1fr;min-height:0;gap:0;-webkit-font-smoothing:antialiased}
+header{grid-column:1/4;padding:14px 22px;border-bottom:1px solid var(--line);background:linear-gradient(100deg,rgba(79,70,229,.16),rgba(6,182,212,.10) 55%,transparent),var(--panel);backdrop-filter:blur(12px);display:flex;gap:22px;align-items:center;flex-wrap:wrap;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:11px;background:conic-gradient(from 210deg,#4f46e5,#06b6d4,#ec4899,#4f46e5);display:grid;place-items:center;box-shadow:0 0 22px rgba(79,70,229,.45)}
+.logo i{width:18px;height:18px;border-radius:50%;background:var(--solid);display:block;box-shadow:inset 0 0 0 4px transparent}
+header h1{font-size:19px;margin:0;letter-spacing:-.02em;font-weight:800}
+header h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:11.5px;max-width:520px;line-height:1.35}
+.stats{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+.stat{padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--solid);min-width:82px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+aside,section.side{background:var(--panel);backdrop-filter:blur(14px);overflow:auto;padding:16px;min-height:0}
 aside{border-right:1px solid var(--line)}section.side{border-left:1px solid var(--line)}
-#stage{position:relative;min-height:0;background:var(--canvas)}canvas{width:100%;height:100%;display:block;cursor:grab}
-h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+#stage{position:relative;min-height:0;background:radial-gradient(ellipse at 50% 40%,rgba(79,70,229,.13),transparent 62%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/34px 34px,var(--canvas)}
+canvas{width:100%;height:100%;display:block;cursor:grab}
+h2{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px;font-weight:700;display:flex;align-items:center;gap:8px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
 h2:first-child{margin-top:0}
-input[type=search]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-label.row{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13px}
-.legend button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:4px 2px;color:var(--ink);cursor:pointer;font:inherit;border-radius:4px}
-.legend button:hover,.legend button.on{background:var(--bg)}
-.dot{width:11px;height:11px;border-radius:50%;flex:none}.sq{border-radius:2px}
-input[type=range]{width:100%}
+input[type=search]{width:100%;padding:10px 12px 10px 34px;border:1px solid var(--line);border-radius:12px;background:var(--solid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238b95b8' stroke-width='2'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") 11px 50% no-repeat;color:var(--ink);font:inherit;outline:none;transition:.15s}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.22)}
+label.row{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:12.5px;color:var(--mute);cursor:pointer}
+.legend button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--solid);border:1px solid var(--line);padding:9px 11px;color:var(--ink);cursor:pointer;font:inherit;font-size:12.5px;border-radius:11px;margin-bottom:7px;transition:.15s}
+.legend button:hover{transform:translateX(2px);border-color:var(--accent)}
+.legend button.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(79,70,229,.25)}
+.legend .cnt{margin-left:auto;font-weight:700;font-size:11.5px;padding:1px 8px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}.sq{border-radius:3px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent)}
 .hint{color:var(--mute);font-size:12px}
-.chip{display:inline-block;padding:1px 7px;border-radius:99px;border:1px solid var(--line);font-size:11px;color:var(--mute);margin-right:6px;white-space:nowrap}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:10px}
-.tabs button{background:none;border:0;padding:7px 10px;color:var(--mute);cursor:pointer;font:inherit;border-bottom:2px solid transparent}
-.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
-.item{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;background:var(--bg)}
-.item .v{font-weight:600;word-break:break-all;cursor:pointer;color:var(--accent)}
-.bar{height:5px;border-radius:3px;background:var(--line);margin:5px 0}.bar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
-.why{font-size:12.5px}.ev{font-size:12px;color:var(--mute);margin-top:4px;border-left:3px solid var(--line);padding-left:8px;display:none}
-.item.open .ev{display:block}.tog{font-size:11px;color:var(--mute);cursor:pointer;margin-top:4px;display:inline-block}
-.step{margin:0 0 10px;padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
-.step b{display:block;font-size:13px}.step.x{border-style:dashed;background:var(--bg)}.step.end{border-color:var(--accent)}
-button.btn{font:inherit;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
-#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:4px 8px;border-radius:6px;font-size:12px;display:none;max-width:320px;word-break:break-all;z-index:3}
-.empty{color:var(--mute);padding:20px 4px}
-.note{font-size:12px;color:var(--warn);margin:6px 0}
-@media (max-width:1000px){body{grid-template-columns:1fr;grid-template-rows:auto auto 55vh auto}header{grid-column:1}aside{border:0;border-bottom:1px solid var(--line)}section.side{border:0}}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;background:linear-gradient(90deg,rgba(79,70,229,.16),rgba(6,182,212,.14));border:1px solid var(--line);font-size:10.5px;font-weight:600;letter-spacing:.03em;color:var(--accent);margin:0 6px 3px 0;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px}
+.tabs button{flex:1;background:none;border:0;padding:7px 10px;color:var(--mute);cursor:pointer;font:inherit;font-weight:600;border-radius:9px;transition:.15s}
+.tabs button.on{color:#fff;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 4px 14px rgba(79,70,229,.35)}
+.item{border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin:0 0 10px;background:var(--solid);box-shadow:var(--shadow);animation:rise .35s both;transition:.15s}
+.item:hover{border-color:var(--accent)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.item .v{font-weight:700;word-break:break-all;cursor:pointer;color:var(--ink);margin:2px 0}
+.item .v:hover{color:var(--accent)}
+.bar{height:6px;border-radius:4px;background:var(--line);margin:7px 0 4px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#f59e0b,#22c55e)}
+.why{font-size:12.5px;margin-top:4px}.ev{font-size:11.8px;color:var(--mute);margin-top:6px;border-left:3px solid var(--accent2);padding-left:9px;display:none;font-family:ui-monospace,Menlo,monospace}
+.item.open .ev{display:block}.tog{font-size:11px;color:var(--accent);cursor:pointer;margin-top:6px;display:inline-block;font-weight:600}
+.step{margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--solid);animation:rise .35s both}
+.step b{display:block;font-size:13px;margin-bottom:2px}.step.x{border-style:dashed;opacity:.85}.step.end{border-color:var(--accent);background:linear-gradient(120deg,rgba(79,70,229,.12),rgba(6,182,212,.08))}
+button.btn{font:inherit;font-weight:600;padding:8px 14px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-radius:10px;cursor:pointer;box-shadow:0 4px 16px rgba(79,70,229,.35);transition:.15s}
+button.btn:hover{transform:translateY(-1px)}
+button.btn.ghost{background:var(--solid);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+#tip{position:absolute;pointer-events:none;background:var(--solid);border:1px solid var(--accent);padding:6px 11px;border-radius:10px;font-size:12px;display:none;max-width:340px;word-break:break-all;z-index:3;box-shadow:var(--shadow)}
+.fab{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
+.badge{position:absolute;right:16px;top:14px;z-index:2;font-size:11px;color:var(--mute);background:var(--panel);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.empty{color:var(--mute);padding:34px 10px;text-align:center;border:1.5px dashed var(--line);border-radius:14px;line-height:1.6}
+.empty::before{content:"\25CE";display:block;font-size:34px;color:var(--accent);margin-bottom:6px}
+.note{font-size:12px;color:var(--warn);margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35)}
+.seedv{font-weight:800;font-size:16px;word-break:break-all;margin:6px 0 3px;letter-spacing:-.01em}
+@media (max-width:1000px){body{grid-template-columns:1fr;grid-template-rows:auto auto 55vh auto}header{grid-column:1}.stats{margin-left:0}aside{border:0;border-bottom:1px solid var(--line)}section.side{border:0}}
 </style>
 </head>
 <body>
-<header><h1>Scam Graph Explorer</h1><span id="meta"></span>
-<span>Maps infrastructure only: websites, payment IDs, phone numbers, channels. It never names or profiles a person. Fictional data.</span></header>
+<header><div class="brand"><div class="logo"><i></i></div><div><h1>Scam Graph <em>Explorer</em></h1>
+<div class="sub">Maps infrastructure only: websites, payment IDs, phone numbers, channels. It never names or profiles a person. Fictional data.</div></div></div>
+<span id="meta" style="display:none"></span>
+<div class="stats" id="stats"></div></header>
 <aside>
   <h2>Find a seed</h2>
   <input type="search" id="q" list="seeds" placeholder="domain, UPI ID, phone, ..." autocomplete="off">
@@ -58,10 +85,10 @@ button.btn{font:inherit;padding:6px 10px;border:1px solid var(--line);background
   <h2>Campaigns the tool found</h2>
   <div class="legend" id="legend"></div>
   <h2>Shapes</h2>
-  <div class="hint"><span class="dot" style="display:inline-block;background:#888"></span> website &nbsp; <span class="dot sq" style="display:inline-block;background:#888"></span> fingerprint (UPI, phone, cert...) &nbsp; <span class="dot sq" style="display:inline-block;border:2px solid #888"></span> weak clue (IP, kit, JS)</div>
+  <div class="hint"><span class="dot" style="display:inline-block;background:#888;box-shadow:none"></span> website &nbsp; <span class="dot sq" style="display:inline-block;background:#888"></span> fingerprint (UPI, phone, cert...) &nbsp; <span class="dot sq" style="display:inline-block;border:2px solid #888"></span> weak clue (IP, kit, JS)</div>
   <div class="hint" style="margin-top:8px">Scroll to zoom, drag to pan. Greyed items are not connected to the selected seed at the current settings. New sightings from ingested feeds have a ring.</div>
 </aside>
-<div id="stage"><canvas id="c"></canvas><div id="tip"></div></div>
+<div id="stage"><canvas id="c"></canvas><div id="tip"></div><div class="badge" id="badge">Scroll to zoom &middot; drag to pan &middot; click a node</div><div class="fab"><button class="btn ghost" id="reset">Reset view</button><button class="btn ghost" id="clear">Clear selection</button></div></div>
 <section class="side" id="side"><div class="empty">Select a node to see its connections, each with a reason, a confidence and its evidence.</div></section>
 
 <script id="data" type="application/json">/*__DATA__*/</script>
@@ -73,10 +100,11 @@ const N=D.nodes,E=D.edges,idx={};N.forEach((n,i)=>{idx[n.id]=i});
 const eById={};E.forEach(e=>{eById[e.id]=e});
 const TYPE={domain:"website",ip:"hosting IP",ssl_cert_hash:"TLS certificate",phone:"phone number",upi_id:"UPI ID",telegram_channel:"Telegram channel",tracking_id:"tracking ID",favicon_hash:"favicon",js_lib_hash:"JS library",phishing_kit_hash:"phishing kit"};
 const WEAKT=new Set(["ip","js_lib_hash","phishing_kit_hash"]);
-const PAL=["#1f77b4","#d62728","#2ca02c","#9467bd","#e08a00","#17a2b8","#c2185b","#6d4c41"];
+const PAL=["#6366f1","#f43f5e","#10b981","#f59e0b","#06b6d4","#ec4899","#a3e635","#c084fc"];
 const cIdx={};D.campaigns.forEach((c,i)=>{cIdx[c.id]=i;c.color=PAL[i%PAL.length]});
-const GREY="#9a9a94";
+const GREY="#8b95b8";
 const col=n=>n.camp?D.campaigns[cIdx[n.camp]].color:GREY;
+(function(){const st=document.getElementById('stats');[[D.meta.indicators,"indicators"],[D.meta.observations,"observations"],[D.campaigns.length,"campaigns"],[D.edges.filter(e=>!e.weak).length,"strong links"]].forEach(([v,l])=>{const d=document.createElement('div');d.className='stat';const b=document.createElement('b');b.textContent=v;const sp=document.createElement('span');sp.textContent=l;d.appendChild(b);d.appendChild(sp);st.appendChild(d)})})();
 document.getElementById('meta').textContent=D.meta.indicators+" indicators, "+D.meta.observations+" observations"+(D.meta.feeds.length?", plus feeds: "+D.meta.feeds.join(", "):"");
 
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),tip=document.getElementById('tip');
@@ -129,10 +157,11 @@ function computeHi(){
 }
 
 /* ---------- drawing ---------- */
+const GLOW=matchMedia('(prefers-color-scheme:dark)').matches;
 function shape(i,r,fill,stroke,hollow){
   const t=N[i].type,x=X[i],y=Y[i];ctx.beginPath();
   if(t==="domain")ctx.arc(x,y,r,0,6.2832);else ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);
-  if(hollow){ctx.lineWidth=1.6/view.k;ctx.strokeStyle=fill;ctx.stroke()}else{ctx.fillStyle=fill;ctx.fill()}
+  if(hollow){ctx.lineWidth=1.6/view.k;ctx.strokeStyle=fill;ctx.stroke()}else{if(GLOW&&ctx.globalAlpha>.5){ctx.shadowColor=fill;ctx.shadowBlur=9}ctx.fillStyle=fill;ctx.fill();ctx.shadowBlur=0}
   if(stroke){ctx.lineWidth=1.8/view.k;ctx.strokeStyle=stroke;ctx.stroke()}
 }
 function draw(){
@@ -147,7 +176,7 @@ function draw(){
     if(hi&&!on&&!(e.weak&&hi.map[e.s]&&hi.map[e.t]))return;
     ctx.beginPath();ctx.moveTo(X[a],Y[a]);ctx.lineTo(X[b],Y[b]);
     if(e.weak){ctx.setLineDash([3/view.k,3/view.k]);ctx.globalAlpha=dim?.5:.22}else{ctx.setLineDash([]);ctx.globalAlpha=on?.95:(dim?.05:.35)}
-    ctx.strokeStyle=on?ink:GREY;ctx.lineWidth=(on?1.6:.8)/view.k;ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=on?(GLOW?'#a5b4fc':'#4f46e5'):GREY;ctx.lineWidth=(on?1.8:.8)/view.k;ctx.stroke();ctx.setLineDash([]);
   });
   ctx.globalAlpha=1;
   // nodes
@@ -158,6 +187,7 @@ function draw(){
     if(!campOK(n))a*=.12;
     ctx.globalAlpha=a;
     shape(i,r,col(n),n.id===S.sel?ink:null,weakT);
+    if(n.id===S.sel){ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(X[i],Y[i],r*(2.2+0.5*Math.sin(Date.now()/260)),0,6.2832);ctx.lineWidth=2/view.k;ctx.strokeStyle=col(n);ctx.stroke()}
     if(n.new){ctx.globalAlpha=Math.min(1,a+.2);ctx.beginPath();ctx.arc(X[i],Y[i],r*1.9,0,6.2832);ctx.lineWidth=1.2/view.k;ctx.strokeStyle="#e0a24a";ctx.stroke()}
   }
   ctx.globalAlpha=1;
@@ -194,7 +224,7 @@ function renderSide(){
   if(!S.sel){side.appendChild(el('div','empty',"Select a node to see its connections, each with a reason, a confidence and its evidence."));return}
   const n=N[idx[S.sel]],p=D.pivots[S.sel];
   side.appendChild(el('div','chip',TYPE[n.type]));
-  const v=el('div',null,n.value);v.style.cssText="font-weight:700;font-size:15px;word-break:break-all;margin:6px 0 2px";side.appendChild(v);
+  side.appendChild(el('div','seedv',n.value));
   side.appendChild(el('div','hint',"first seen "+n.first+", last seen "+n.last+(n.camp?"  |  campaign: "+D.campaigns[cIdx[n.camp]].name:"  |  not in any campaign")));
   const act=el('div');act.style.margin="8px 0";const dl=el('button','btn',"Download these links (JSON)");dl.onclick=download;act.appendChild(dl);side.appendChild(act);
   const t=el('div','tabs');
@@ -259,10 +289,13 @@ hp.oninput=()=>{S.hops=+hp.value;document.getElementById('hopsv').textContent=S.
 wk.onchange=()=>{S.weak=wk.checked;draw()};
 const lg=document.getElementById('legend');
 function legend(){lg.textContent="";
-  D.campaigns.forEach(c=>{const b=el('button',S.camp===c.id?'on':'');const d=el('span','dot');d.style.background=c.color;b.appendChild(d);b.appendChild(el('span',null,c.name+" ("+c.size+")"));b.onclick=()=>{S.camp=S.camp===c.id?null:c.id;legend();draw()};lg.appendChild(b)});
+  D.campaigns.forEach(c=>{const b=el('button',S.camp===c.id?'on':'');const d=el('span','dot');d.style.background=c.color;d.style.color=c.color;b.appendChild(d);b.appendChild(el('span',null,c.name));b.appendChild(el('span','cnt',c.size));b.onclick=()=>{S.camp=S.camp===c.id?null:c.id;legend();draw()};lg.appendChild(b)});
   const g=el('div','hint',"Grey: not placed in any campaign (standalone sites, shared infrastructure, decoys).");g.style.marginTop="4px";lg.appendChild(g)}
 legend();
 resize();fit();draw();
+(function loop(){if(S.sel)draw();requestAnimationFrame(loop)})();
+document.getElementById('reset').onclick=()=>{fit();draw()};
+document.getElementById('clear').onclick=()=>{S.sel=null;hi=null;renderSide();fit();draw()};
 const hash=decodeURIComponent(location.hash.slice(1));if(hash)findSeed(hash);
 })();
 </script>
