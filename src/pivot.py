@@ -78,6 +78,9 @@ REV = {
 INJECTION_RE = re.compile(
     r"ignore (all )?(previous|prior)|disregard (all )?(previous|prior)|system override|\[hidden",
     re.I)
+# Brand assets such as favicons are copied by phishers, so on their own they must
+# never merge two groups that already have independent fingerprints.
+CLONEABLE = {"uses_favicon"}
 KEEP_META = ("registrar", "provider", "psp_bank", "telecom_circle", "asn", "issuer")
 
 
@@ -123,6 +126,7 @@ class PivotEngine:
             self.adj[e["src"]].append(e)
             self.adj[e["tgt"]].append(e)
         self.deg = {k: len({self._other(e, k) for e in v}) for k, v in self.adj.items()}
+        self._clone_cache = {}
         self.n_indicators = len(self.by_id)
         self.n_observations = len(world["observations"])
 
@@ -189,6 +193,49 @@ class PivotEngine:
                     f"({times[idx][:10]} -> {times[idx + 1][:10]}), so older tenants are unrelated.")
         return None
 
+    def clone_bridges(self, min_conf=0.5, hub_limit=8):
+        """Cloneable assets (favicons) that would join two or more groups which
+        each have their own independent strong fingerprints.  Returns
+        {asset_id: {"domains": n, "groups": g}}; these are never followed."""
+        key = (min_conf, hub_limit)
+        if key in self._clone_cache:
+            return self._clone_cache[key]
+        parent = {i: i for i in self.by_id}
+
+        def find(x):
+            while parent[x] != x:
+                parent[x] = parent[parent[x]]
+                x = parent[x]
+            return x
+
+        anchors = []
+        for node, edges in self.adj.items():
+            for e in edges:
+                if e["src"] != node or e["rel"] not in STRONG_BASE or e["rel"] in CLONEABLE:
+                    continue
+                asset = self._asset_of(e)
+                n = self.deg[asset]
+                if n > hub_limit or round(STRONG_BASE[e["rel"]] * spec_factor(n), 3) < min_conf:
+                    continue
+                parent[find(e["src"])] = find(e["tgt"])
+                anchors.append(asset)
+        anchored = {find(a) for a in anchors}
+        out = {}
+        for aid, ind in self.by_id.items():
+            if ind["type"] != "favicon_hash":
+                continue
+            doms = {self._other(e, aid) for e in self.adj[aid] if e["rel"] in CLONEABLE}
+            groups = {find(d) for d in doms} & anchored
+            if len(groups) >= 2:
+                out[aid] = {"domains": len(doms), "groups": len(groups)}
+        self._clone_cache[key] = out
+        return out
+
+    def clone_reason(self, info):
+        return (f"Shared by {info['domains']} domains that belong to {info['groups']} otherwise-independent "
+                f"groups (each has its own certificate / phone / UPI / tracking ID). A favicon is easy to "
+                f"copy from a real brand, so it cannot merge them; not followed.")
+
     # ------------------------------------------------------------------ pivot
     def pivot(self, seed, seed_type=None, max_hops=12, min_conf=0.5, hub_limit=8, max_weak=15):
         t0 = time.perf_counter()
@@ -196,6 +243,7 @@ class PivotEngine:
         seed_ind = self.by_id[sid]
         notes = []
 
+        clones = self.clone_bridges(min_conf, hub_limit)
         best, hops, via = {sid: 1.0}, {sid: 0}, {}
         suppressed = {}
         heap = [(-1.0, 0, sid)]
@@ -217,6 +265,13 @@ class PivotEngine:
                 asset = self._asset_of(e)
                 n = self.deg[asset]
                 c = round(STRONG_BASE[rel] * spec_factor(n), 3)
+                if asset in clones:
+                    a = self.by_id[asset]
+                    suppressed[asset] = {
+                        "id": asset, "type": a["type"], "value": a["value"], "shared_by_domains": n,
+                        "confidence": c, "reason": self.clone_reason(clones[asset]),
+                    }
+                    continue
                 if n > hub_limit or c < min_conf:
                     a = self.by_id[asset]
                     suppressed[asset] = {
@@ -237,7 +292,7 @@ class PivotEngine:
         # corroboration: extra independent strong links into the reached set
         def valid_edges(node):
             for e in self.adj[node]:
-                if e["rel"] in STRONG_BASE:
+                if e["rel"] in STRONG_BASE and self._asset_of(e) not in clones:
                     n = self.deg[self._asset_of(e)]
                     c = round(STRONG_BASE[e["rel"]] * spec_factor(n), 3)
                     if n <= hub_limit and c >= min_conf:
@@ -381,10 +436,12 @@ def render_text(res):
                     w("          " + line)
     if res["suppressed"]:
         w("")
-        w(" SUPPRESSED (too widely shared to link anything)")
+        w(" SUPPRESSED (not followed: too widely shared, or an easily copied asset)")
         w(" " + "-" * 76)
         for x in res["suppressed"]:
             w(f" {x['type']:<17} {x['value']}  shared by {x['shared_by_domains']}")
+            for line in textwrap.wrap(x["reason"], 70):
+                w("          " + line)
     return "\n".join(out)
 
 

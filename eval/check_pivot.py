@@ -85,6 +85,21 @@ for did in KEY["prompt_injection_trap_domain_ids"]:
     check("HIDDEN" not in json.dumps(r), "untrusted page text leaked into the output")
 
 print()
+
+# Cloned-favicon decoy: a real bank site and two scam pages share one copied favicon
+cf = KEY["decoys"]["decoy_cloned_favicon"]
+bank = cf["innocent_site_ids"][0]
+r = eng.pivot(VALUE[bank])
+ids_ = {x["id"] for x in r["connections"]}
+check(all(not LABEL[i].startswith("camp_") for i in ids_), "bank site pivot reached a campaign via the cloned favicon")
+check(any(x["id"] == cf["indicator_ids"][0] and "easy to copy" in x["reason"] for x in r["suppressed"]),
+      "cloned favicon not reported as suppressed with a reason")
+r = eng.pivot(VALUE[cf["scam_domain_ids"][0]])
+ids_ = {x["id"] for x in r["connections"]}
+check(bank not in ids_ and not (ids_ & set(cf["innocent_indicator_ids"])), "scam page pivot pulled in the real bank")
+check(set(cf["scam_domain_ids"]) <= ids_ | {cf["scam_domain_ids"][0]}, "clone scam pages not both found")
+print(f"cloned-favicon decoy: bank seed reaches 0 campaign items; scam seed finds {len(ids_)} items without the bank")
+
 if failures:
     print("FAILED:")
     for f in failures:

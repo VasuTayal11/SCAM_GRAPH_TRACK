@@ -411,6 +411,40 @@ for dom in js_innocent + JS_SCAM_LINKS:
     link(dom, js_lib, "loads_js_lib", obs_time(dom))
 
 # --------------------------------------------------------------------------
+# Decoy 5: cloned brand favicon (a real bank site + 2 KYC pages share ONE favicon)
+# --------------------------------------------------------------------------
+# Phishers copy a real brand's favicon. The real site has its own certificate, IP
+# and phone and has existed since 2025, so it must NOT be pulled into the campaign
+# just because one strong-looking fingerprint (a favicon) is shared.
+clone_fav = add_ind("favicon_hash", sha("brand:bharat-setu-bank:favicon")[:32],
+                    datetime(2025, 3, 10), {}, "decoy_cloned_favicon")
+bank_first = datetime(2025, 3, 10)
+bank_last = datetime(2026, 7, 20)
+bank_dom = add_ind("domain", "bharatsetu-netbanking.example", bank_first,
+                   {"registrar": "NameHarbor Registrar", "provider": "Veloxhost India",
+                    "page_title": "Bharat Setu Cooperative Bank - Net Banking",
+                    "page_text": "Bharat Setu Cooperative Bank net banking login, branch locator "
+                                 "and customer care."},
+                   "benign", last_seen=bank_last)
+bank_ip = add_ind("ip", "203.0.113.150", bank_first,
+                  {"provider": "Veloxhost India", "asn": "AS64505"}, "benign")
+bank_cert = add_ind("ssl_cert_hash", sha("bharatsetu:cert"), bank_first,
+                    {"issuer": "Mock Free CA"}, "benign")
+bank_phone = add_ind("phone", next_phone("benign"), bank_first,
+                     {"telecom_circle": "Mumbai"}, "benign")
+link(bank_dom, bank_ip, "resolves_to", rand_between(bank_first, bank_last))
+link(bank_dom, bank_cert, "uses_ssl_cert", rand_between(bank_first, bank_last))
+link(bank_dom, bank_phone, "lists_phone", rand_between(bank_first, bank_last))
+link(bank_dom, clone_fav, "uses_favicon", rand_between(bank_first, bank_last))
+
+clone_ip = add_ind("ip", "192.0.2.77", datetime(2026, 4, 25),
+                   {"provider": "Veloxhost India", "asn": "AS64506"}, "camp_kyc")
+clone_scam_ids = [add_extra_domain("camp_kyc", clone_ip), add_extra_domain("camp_kyc", clone_ip)]
+CTX["camp_kyc"]["members"][3].append(clone_ip)
+for _d in clone_scam_ids:
+    link(_d, clone_fav, "uses_favicon", obs_time(_d))
+
+# --------------------------------------------------------------------------
 # Finalise: shuffle indicators so ordering leaks nothing, then assign ids
 # --------------------------------------------------------------------------
 order = list(range(len(INDICATORS)))
@@ -643,6 +677,18 @@ decoys_doc = {
         "expected_behavior": ("Use observation timestamps: the 2025 blogs are unrelated to the 2026 scam "
                               "domains and must not be clustered with them."),
     },
+    "decoy_cloned_favicon": {
+        "description": ("A real bank site (own cert, IP, phone, active since 2025) and two KYC scam pages "
+                        "share one copied brand favicon."),
+        "indicator_ids": ids([clone_fav]),
+        "innocent_site_ids": ids([bank_dom]),
+        "innocent_indicator_ids": ids([bank_ip, bank_cert, bank_phone]),
+        "scam_domain_ids": ids(clone_scam_ids),
+        "expected_behavior": ("A favicon is easy to copy. Do NOT merge two groups that each have their own "
+                              "independent fingerprints because they share only a favicon; the bank site "
+                              "stays out of camp_kyc, and the two scam pages still join camp_kyc through "
+                              "their tracking ID / UPI."),
+    },
 }
 
 verdicts = [
@@ -743,7 +789,8 @@ assert "fraud" not in json.dumps(K).lower() and "fraud" not in b_blob.lower()
 assert set(K["indicator_labels"]) == id_set
 assert set(K["indicator_labels"].values()) >= {"camp_echallan", "camp_kyc", "camp_courier",
                                                "camp_taskjob", "benign", "decoy_shared_hosting",
-                                               "decoy_shared_kit", "decoy_common_js", "decoy_reassigned_ip"}
+                                               "decoy_shared_kit", "decoy_common_js", "decoy_reassigned_ip",
+                                               "decoy_cloned_favicon"}
 
 # Campaign structure check: over strong fingerprints only (IPs / kit / JS excluded),
 # each campaign must be ONE connected component and no component may mix campaigns.
@@ -780,6 +827,9 @@ for o in W["observations"]:
 assert len(ip_to_doms["198.51.100.200"]) + len(ip_to_doms["198.51.100.201"]) >= 70
 assert sum(o["observed_at"].startswith("2025") for o in ip_to_doms["203.0.113.210"]) == 5
 assert sum(o["observed_at"].startswith("2026") for o in ip_to_doms["203.0.113.210"]) == 2
+fav_id = K["decoys"]["decoy_cloned_favicon"]["indicator_ids"][0]
+fav_labels = sorted(K["indicator_labels"][o["source_id"]] for o in W["observations"] if o["target_id"] == fav_id)
+assert fav_labels == ["benign", "camp_kyc", "camp_kyc"], fav_labels
 kit_id = K["decoys"]["decoy_shared_kit"]["indicator_ids"][0]
 kit_labels = {K["indicator_labels"][o["source_id"]] for o in W["observations"] if o["target_id"] == kit_id}
 assert kit_labels == {"camp_echallan", "camp_courier"}
